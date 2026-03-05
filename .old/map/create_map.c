@@ -12,7 +12,7 @@ sfVector2f **create_map(int **old_map)
     sfVector2f **new_map = NULL;
     sfVector2f point = {0, 0};
 
-    if (!old_map)
+    if (!old_map)       
         return NULL;
     new_map = malloc(MAP_Y * sizeof(sfVector2f *));
     if (!new_map)

@@ -1,0 +1,19 @@
+/*
+** EPITECH PROJECT, 2026
+** game_destroy.c
+** File description:
+** Function to destroy a game
+*/
+#include <stdlib.h>
+#include "game/game.h"
+#include "renderer/renderer.h"
+#include "world/world.h"
+
+void game_destroy(game_t *game)
+{
+    if (!game)
+        return;
+    world_clean(&game->world);
+    renderer_clean(&game->renderer);
+    free(game);
+}
