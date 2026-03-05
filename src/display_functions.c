@@ -1,23 +1,28 @@
 /*
-** EPITECH PROJECT, 2025
-** my_strlen
+** EPITECH PROJECT, 2026
+** G-ING-200-MPL-2-1-myworld-3
 ** File description:
-** Task03 of day04
+** display_functions
 */
 
 #include "my.h"
 
 int display_usage(void)
 {
-    my_putstr("World simulation\n");
-    my_putstr("USAGE\n");
-    my_putstr("     ./world (no options)\n");
-    return 0;
+    if (my_putstr("World simulation\n"))
+        return ERROR;
+    if (my_putstr("USAGE\n"))
+        return ERROR;
+    if (my_putstr("     ./world (no options)\n"))
+        return ERROR;
+    return SUCCESS;
 }
 
 int display_error(void)
 {
-    my_putstr("./my_world: no arguments are required\n");
-    my_putstr("retry with -h\n");
-    return 84;
+    if (my_putstr("./my_world: no arguments are required\n"))
+        return ERROR;
+    if (my_putstr("retry with -h\n"))
+        return ERROR;
+    return ERROR;
 }

@@ -10,7 +10,7 @@ int my_putstr(char const *str)
 {
     for (int i = 0; str[i] != '\0'; i++) {
         if (my_putchar(str[i]) != 0)
-            return 84;
+            return ERROR;
     }
-    return 0;
+    return SUCCESS;
 }

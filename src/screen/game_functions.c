@@ -1,8 +1,8 @@
 /*
-** EPITECH PROJECT, 2025
-** main
+** EPITECH PROJECT, 2026
+** G-ING-200-MPL-2-1-myworld-3
 ** File description:
-** just a main to test
+** game_functions
 */
 
 #include "my.h"
@@ -30,5 +30,5 @@ int game_screen(void)
 
     game(window);
     sfRenderWindow_destroy(window);
-    return 0;
+    return SUCCESS;
 }

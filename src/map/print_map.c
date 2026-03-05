@@ -1,8 +1,8 @@
 /*
-** EPITECH PROJECT, 2025
-** main
+** EPITECH PROJECT, 2026
+** G-ING-200-MPL-2-1-myworld-3
 ** File description:
-** just a main to test
+** print_map
 */
 
 #include "my.h"
@@ -10,7 +10,7 @@
 int print_map(sfVector2f **new_map)
 {
     if (!new_map || !new_map[0])
-        return 1;
+        return ERROR;
     for (int i = 0; i < MAP_Y; i++) {
         for (int j = 0; j < MAP_X; j++) {
             my_putstr("x: ");
@@ -21,5 +21,5 @@ int print_map(sfVector2f **new_map)
         }
         my_putstr("\n");
     }
-    return 0;
+    return SUCCESS;
 }

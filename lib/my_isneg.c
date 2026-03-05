@@ -10,12 +10,12 @@ int my_isneg(int n)
 {
     if (n >= 0) {
         if (my_putchar(80) != 0)
-            return 84;
+            return ERROR;
     } else {
         if (my_putchar(78) != 0)
-            return 84;
+            return ERROR;
     }
     if (my_putchar('\n') != 0)
-        return 84;
-    return 0;
+        return ERROR;
+    return SUCCESS;
 }

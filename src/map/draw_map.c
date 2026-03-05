@@ -1,8 +1,8 @@
 /*
-** EPITECH PROJECT, 2025
-** main
+** EPITECH PROJECT, 2026
+** G-ING-200-MPL-2-1-myworld-3
 ** File description:
-** just a main to test
+** draw_map
 */
 
 #include "my.h"
@@ -28,5 +28,5 @@ int draw_map(sfRenderWindow *window, sfVector2f **map)
     for (int y = 0; y < MAP_Y; y++)
         for (int x = 0; x < MAP_X; x++)
             check_draw(window, map, x, y);
-    return 0;
+    return SUCCESS;
 }

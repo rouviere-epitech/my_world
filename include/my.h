@@ -8,6 +8,8 @@
 #ifndef MY
     #define MY
 
+    #define SUCCESS 0
+    #define ERROR 84
     #define MAP_X 6
     #define MAP_Y 6
     #define SCALE 64

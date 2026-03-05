@@ -1,8 +1,8 @@
 /*
-** EPITECH PROJECT, 2025
-** main
+** EPITECH PROJECT, 2026
+** G-ING-200-MPL-2-1-myworld-3
 ** File description:
-** just a main to test
+** create_line
 */
 
 #include "my.h"
