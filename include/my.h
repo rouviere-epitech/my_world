@@ -41,5 +41,11 @@ int game_screen(void);
 sfVector2f project_iso_point(int x, int y, int z);
 sfVector2f **create_map(int **old_map);
 int print_map(sfVector2f **new_map);
+void free_int(int **map);
+void free_vector(sfVector2f **map);
+int draw_map(sfRenderWindow *window, sfVector2f **map);
+sfVertexArray *create_line(sfVector2f *point1, sfVector2f *point2);
+void handle_event(sfRenderWindow *window, sfEvent event);
+sfVector2f **map_test(void);
 
 #endif /* MY */
