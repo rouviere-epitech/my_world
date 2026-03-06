@@ -13,7 +13,7 @@ static void world_setall_tiles_null(world_t *world)
 {
     for (int y = 0; y < world->size_y; y++) {
         for (int x = 0; x < world->size_x; x++) {
-            world->tiles[y * world->size_x + x] = NULL;
+            world->tiles[tile_pos(world, x, y)] = NULL;
         }
     }
 }
