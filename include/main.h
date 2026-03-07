@@ -2,7 +2,8 @@
 ** EPITECH PROJECT, 2026
 ** main.h
 ** File description:
-** Main header file for the MyWorld project, containing common macros and entry point definition
+** Main header file for the MyWorld project,
+** containing common macros and entry point definition
 */
 #ifndef MAIN_H
     #define MAIN_H

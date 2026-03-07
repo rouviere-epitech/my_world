@@ -20,5 +20,6 @@ typedef struct game_s {
 
 game_t *game_create(int size);
 void game_destroy(game_t *game);
+int game_screen(void);
 
 #endif /* GAME_H */

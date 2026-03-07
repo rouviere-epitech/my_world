@@ -14,6 +14,7 @@
 game_t *game_create(int size)
 {
     game_t *game = malloc(sizeof(game_t));
+
     if (!game)
         return NULL;
     camera_init(&game->camera);
