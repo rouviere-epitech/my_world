@@ -11,11 +11,6 @@
 
 void camera_move_up(game_t *game, sfEvent *event)
 {
-    sfView *view = sfRenderWindow_getView(game->renderer.window);
-    sfVector2f center = sfView_getCenter(view);
-
-    center.y -= 10;
-    sfView_setCenter(view, center);
-    sfRenderWindow_setView(game->renderer.window, view);
+    game->renderer.camera->pos.y += 10;
     write(1, "Camera moved up\n", 16);
 }

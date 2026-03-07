@@ -16,10 +16,8 @@
     #include "SFML/Graphics.h"
 
 typedef struct camera_s {
-    int x;
-    int y;
-    float angle_x;
-    float angle_y;
+    sfVector2f pos;
+    sfVector2f angle;
     float zoom;
 } camera_t;
 

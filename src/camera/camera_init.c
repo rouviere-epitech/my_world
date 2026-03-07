@@ -11,10 +11,10 @@
 
 void camera_init(game_t *game, camera_t *camera)
 {
-    camera->x = DEFAULT_CAMERA_X + WINDOW_WIDTH / 2;
-    camera->y = DEFAULT_CAMERA_Y + WINDOW_HEIGHT / 2 -
-                (TILE_SIZE * game->world.size_y) / 2;
-    camera->angle_x = DEFAULT_CAMERA_ANGLE_X;
-    camera->angle_y = DEFAULT_CAMERA_ANGLE_Y;
+    camera->pos.x = DEFAULT_CAMERA_X + WINDOW_WIDTH / 2;
+    camera->pos.y = DEFAULT_CAMERA_Y + WINDOW_HEIGHT / 2 -
+                    (TILE_SIZE * game->world.size_y) / 2;
+    camera->angle.x = DEFAULT_CAMERA_ANGLE_X;
+    camera->angle.y = DEFAULT_CAMERA_ANGLE_Y;
     camera->zoom = DEFAULT_CAMERA_ZOOM;
 }

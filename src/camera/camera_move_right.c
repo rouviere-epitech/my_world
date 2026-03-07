@@ -11,11 +11,6 @@
 
 void camera_move_right(game_t *game, sfEvent *event)
 {
-    sfView *view = sfRenderWindow_getView(game->renderer.window);
-    sfVector2f center = sfView_getCenter(view);
-
-    center.x += 10;
-    sfView_setCenter(view, center);
-    sfRenderWindow_setView(game->renderer.window, view);
+    game->renderer.camera->pos.x -= 10;
     write(1, "Camera moved right\n", 19);
 }
