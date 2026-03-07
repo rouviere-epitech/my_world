@@ -13,8 +13,11 @@
 static sfRenderWindow *create_window(void)
 {
     sfVideoMode mode = {WINDOW_WIDTH, WINDOW_HEIGHT, 64};
+    sfRenderWindow *window = sfRenderWindow_create(mode, "MyWorld", sfResize
+        | sfClose, NULL);
 
-    return sfRenderWindow_create(mode, "MyWorld", sfResize | sfClose, NULL);
+    sfWindow_setFramerateLimit(window, 60);
+    return window;
 }
 
 int renderer_init(renderer_t *renderer, camera_t *camera)
