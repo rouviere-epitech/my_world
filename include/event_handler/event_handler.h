@@ -9,6 +9,7 @@
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/Window/Event.h>
+#include <SFML/Window/Keyboard.h>
 #include "game/contracts.h"
 
 typedef enum event_handler_type_e {
@@ -23,6 +24,7 @@ typedef struct event_handler_s {
     event_handler_type_t type;
     sfEventType event_type;
 
+    sfKeyCode key_code;
     handle_general_t handle_general;
 
     void *element;
@@ -32,13 +34,7 @@ typedef struct event_handler_s {
 
 void handle_event(sfRenderWindow *window, sfEvent event);
 
-event_handler_t *event_handler_create_general(sfEventType event_type,
-    handle_general_t handle_general);
-event_handler_t *event_handler_create_element(sfEventType event_type,
-    handle_element_t handle_element,
-    void *element,
-    sfVertexArray *skeleton);
-
+event_handler_t *event_handler_create();
 int event_handler_on_event(game_t *game,
     event_handler_t *handler,
     sfEvent event);

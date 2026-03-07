@@ -5,6 +5,7 @@
 ** Function to init the renderer
 */
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
 #include <stdlib.h>
 #include "camera/camera.h"
 #include "main.h"
@@ -13,10 +14,10 @@
 static sfRenderWindow *create_window(void)
 {
     sfVideoMode mode = {WINDOW_WIDTH, WINDOW_HEIGHT, 64};
-    sfRenderWindow *window = sfRenderWindow_create(mode, "MyWorld", sfResize
-        | sfClose, NULL);
+    sfRenderWindow *window =
+        sfRenderWindow_create(mode, "MyWorld", sfResize | sfClose, NULL);
 
-    sfWindow_setFramerateLimit(window, 60);
+    sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
 
