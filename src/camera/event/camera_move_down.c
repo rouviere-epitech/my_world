@@ -9,7 +9,7 @@
 #include "game/game.h"
 #include "renderer/renderer.h"
 
-static void camera_handle_move_down(game_t *game, sfEvent *event)
+static void camera_move_down(game_t *game, sfEvent *event)
 {
     (void)event;
     game->renderer.camera->pos.y -= 10;
@@ -24,7 +24,7 @@ void camera_register_move_down(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
-    handler->key_code = sfKeyDown;
-    handler->handle_general = (handle_general_t)camera_handle_move_down;
+    handler->key_code = sfKeyS;
+    handler->handle_general = (handle_general_t)camera_move_down;
     game_add_event_handler(game, handler);
 }

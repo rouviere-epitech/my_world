@@ -33,5 +33,6 @@ game_t *game_create(int size)
         game_destroy(game);
         return NULL;
     }
+    game_register_window_close(game);
     return game;
 }
