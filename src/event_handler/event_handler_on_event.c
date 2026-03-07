@@ -5,15 +5,42 @@
 ** event_handler_on_event
 */
 
+#include <SFML/Window/Event.h>
 #include "event_handler/event_handler.h"
 #include "main.h"
 
-int event_handler_on_event(game_t *game, event_handler_t *handler,
+static int is_sprite_event(sfEventType event_type)
+{
+    return event_type == sfEvtMouseButtonPressed ||
+           event_type == sfEvtMouseButtonReleased ||
+           event_type == sfEvtMouseMoved ||
+           event_type == sfEvtMouseWheelScrolled;
+}
+
+static int event_in_element(sfEvent *event, void *element)
+{
+    sfVector2f mouse_pos;
+    sfFloatRect bounds;
+
+    if (!element)
+        return 0;
+    mouse_pos.x = event->mouseMove.x;
+    mouse_pos.y = event->mouseMove.y;
+    bounds = sfVertexArray_getBounds((sfVertexArray *)element);
+    return sfFloatRect_contains(&bounds, mouse_pos.x, mouse_pos.y);
+}
+
+int event_handler_on_event(game_t *game,
+    event_handler_t *handler,
     sfEvent event)
 {
+    if (event.type != handler->event_type)
+        return SUCCESS;
     if (handler->type == EVENT_HANDLER_TYPE_GENERAL)
         return handler->handle_general(game, &event);
-    if (handler->type == EVENT_HANDLER_TYPE_SPRITE)
-        return handler->handle_sprite(game, &event, handler->sprite);
+    if (handler->type == EVENT_HANDLER_TYPE_ELEMENT &&
+        is_sprite_event(event.type) &&
+        event_in_element(&event, handler->element))
+        return handler->handle_element(game, &event, handler->element);
     return SUCCESS;
 }

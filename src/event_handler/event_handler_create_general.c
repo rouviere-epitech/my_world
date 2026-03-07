@@ -5,19 +5,22 @@
 ** event_handler_create_general
 */
 
+#include <SFML/Window/Event.h>
+#include <stdlib.h>
 #include "event_handler/event_handler.h"
 #include "main.h"
-#include <stdlib.h>
 
-int event_handler_create_general(void)
+int event_handler_create_general(sfEventType event_type,
+    int (*handle_general)(game_t *game, sfEvent *event))
 {
     event_handler_t *handler = malloc(sizeof(event_handler_t));
     if (!handler)
         return ERROR;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
-    handler->event_type = sfEvtClosed;
-    handler->handle_general = NULL;
-    handler->sprite = NULL;
-    handler->handle_sprite = NULL;
+    handler->event_type = event_type;
+    handler->handle_general = handle_general;
+    handler->element = NULL;
+    handler->skeleton = NULL;
+    handler->handle_element = NULL;
     return SUCCESS;
 }
