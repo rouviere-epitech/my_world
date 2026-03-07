@@ -30,7 +30,7 @@ void tile_register_toggle_select(game_t *game, tile_t *tile)
         return;
     handler->type = EVENT_HANDLER_TYPE_ELEMENT;
     handler->event_type = sfEvtMouseButtonPressed;
-    handler->handle_element = (handle_element_t)tile_toggle_select;
+    handler->handle_element = tile_toggle_select;
     handler->element = tile;
     handler->skeleton = tile->skeleton;
     game_add_event_handler(game, handler);

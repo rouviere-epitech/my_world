@@ -10,16 +10,16 @@
 #include "camera/camera.h"
 #include "renderer/renderer.h"
 
-sfVector2f renderer_project_point(renderer_t *renderer, sfVector3f point)
+sfVector2f renderer_project_point(renderer_t *renderer, const sfVector3f *point)
 {
     sfVector2f projected_point;
     float zoom = renderer->camera->zoom;
 
-    projected_point.x = (cosf(renderer->camera->angle.x) * point.x -
-        cosf(renderer->camera->angle.y) * point.y) *
+    projected_point.x = (cosf(renderer->camera->angle.x) * point->x -
+        cosf(renderer->camera->angle.y) * point->y) *
         zoom + renderer->camera->pos.x;
-    projected_point.y = (sinf(renderer->camera->angle.y) * point.y +
-        sinf(renderer->camera->angle.x) * point.x - point.z) * zoom +
+    projected_point.y = (sinf(renderer->camera->angle.y) * point->y +
+        sinf(renderer->camera->angle.x) * point->x - point->z) * zoom +
         renderer->camera->pos.y;
     return projected_point;
 }

@@ -17,7 +17,8 @@ typedef struct renderer_s {
 } renderer_t;
 
 int renderer_init(renderer_t *renderer, camera_t *camera);
-sfVector2f renderer_project_point(renderer_t *renderer, sfVector3f point);
+sfVector2f renderer_project_point(renderer_t *renderer,
+    const sfVector3f *point);
 void renderer_clean(renderer_t *renderer);
 
 #endif /* RENDERER_H */

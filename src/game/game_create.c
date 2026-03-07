@@ -12,27 +12,30 @@
 #include "renderer/renderer.h"
 #include "world/world.h"
 
+static int game_create_init(game_t *game, int size)
+{
+    game->event_handlers =
+        array_create((array_element_destroy_t)event_handler_destroy);
+    if (!game->event_handlers)
+        return ERROR;
+    if (world_init(game, size) == ERROR)
+        return ERROR;
+    camera_init(game, &game->camera);
+    if (renderer_init(&game->renderer, &game->camera) == ERROR)
+        return ERROR;
+    game_register_window_close(game);
+    return SUCCESS;
+}
+
 game_t *game_create(int size)
 {
     game_t *game = malloc(sizeof(game_t));
 
     if (!game)
         return NULL;
-    game->event_handlers =
-        array_create((array_element_destroy_t)event_handler_destroy);
-    if (!game->event_handlers) {
+    if (game_create_init(game, size) == ERROR) {
         game_destroy(game);
         return NULL;
     }
-    if (world_init(game, size) == ERROR) {
-        game_destroy(game);
-        return NULL;
-    }
-    camera_init(game, &game->camera);
-    if (renderer_init(&game->renderer, &game->camera) == ERROR) {
-        game_destroy(game);
-        return NULL;
-    }
-    game_register_window_close(game);
     return game;
 }

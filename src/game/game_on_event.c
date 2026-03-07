@@ -9,7 +9,7 @@
 #include "game/game.h"
 #include "main.h"
 
-int game_on_event(game_t *game, sfEvent event)
+int game_on_event(game_t *game, sfEvent *event)
 {
     event_handler_t *handler;
 

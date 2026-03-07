@@ -32,12 +32,12 @@ typedef struct event_handler_s {
     handle_element_t handle_element;
 } event_handler_t;
 
-void handle_event(sfRenderWindow *window, sfEvent event);
+void handle_event(sfRenderWindow *window, sfEvent *event);
 
 event_handler_t *event_handler_create(void);
 int event_handler_on_event(game_t *game,
     event_handler_t *handler,
-    sfEvent event);
+    sfEvent *event);
 void event_handler_destroy(event_handler_t *event_handler);
 
 #endif /* EVENT_HANDLER_H */

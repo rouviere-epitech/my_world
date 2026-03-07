@@ -8,12 +8,14 @@
 #include "renderer/renderer.h"
 #include <unistd.h>
 #include "game/game.h"
+#include "main.h"
 
-static void camera_move_right(game_t *game, sfEvent *event)
+static int camera_move_right(game_t *game, sfEvent *event)
 {
     (void)event;
     game->renderer.camera->pos.x -= 10;
     write(1, "Camera moved right\n", 19);
+    return SUCCESS;
 }
 
 void camera_register_move_right(game_t *game)
@@ -25,6 +27,6 @@ void camera_register_move_right(game_t *game)
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
     handler->key_code = sfKeyD;
-    handler->handle_general = (handle_general_t)camera_move_right;
+    handler->handle_general = camera_move_right;
     game_add_event_handler(game, handler);
 }

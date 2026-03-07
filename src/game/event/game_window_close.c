@@ -6,11 +6,13 @@
 */
 
 #include "game/game.h"
+#include "main.h"
 
-static void game_window_close(game_t *game, sfEvent event)
+static int game_window_close(game_t *game, sfEvent *event)
 {
     (void)event;
     sfRenderWindow_close(game->renderer.window);
+    return SUCCESS;
 }
 
 static void
@@ -23,7 +25,7 @@ game_register_key(game_t *game, sfEventType event_type, sfKeyCode key_code)
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = event_type;
     handler->key_code = key_code;
-    handler->handle_general = (handle_general_t)game_window_close;
+    handler->handle_general = game_window_close;
     game_add_event_handler(game, handler);
 }
 

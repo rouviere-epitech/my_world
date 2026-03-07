@@ -24,7 +24,7 @@ typedef struct game_s {
 game_t *game_create(int size);
 int game_start(void);
 
-int game_on_event(game_t *game, sfEvent event);
+int game_on_event(game_t *game, sfEvent *event);
 int game_add_event_handler(game_t *game, event_handler_t *handler);
 void game_register_window_close(game_t *game);
 

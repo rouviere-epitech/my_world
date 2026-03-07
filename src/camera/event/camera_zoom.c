@@ -8,14 +8,16 @@
 #include "renderer/renderer.h"
 #include <unistd.h>
 #include "game/game.h"
+#include "main.h"
 
-static void camera_zoom(game_t *game, sfEvent *event)
+static int camera_zoom(game_t *game, sfEvent *event)
 {
     (void)event;
     if (event->mouseWheelScroll.delta < 0)
         game->camera.zoom *= 0.9f;
     else
         game->camera.zoom *= 1.1f;
+    return SUCCESS;
 }
 
 void camera_register_zoom(game_t *game)
@@ -26,6 +28,6 @@ void camera_register_zoom(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtMouseWheelScrolled;
-    handler->handle_general = (handle_general_t)camera_zoom;
+    handler->handle_general = camera_zoom;
     game_add_event_handler(game, handler);
 }

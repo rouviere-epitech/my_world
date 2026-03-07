@@ -8,12 +8,14 @@
 #include "renderer/renderer.h"
 #include "game/game.h"
 #include <unistd.h>
+#include "main.h"
 
-static void camera_rotate_down(game_t *game, sfEvent *event)
+static int camera_rotate_down(game_t *game, sfEvent *event)
 {
     (void)event;
     game->renderer.camera->angle.x -= 0.1f;
     write(1, "Camera rotated down\n", 20);
+    return SUCCESS;
 }
 
 void camera_register_rotate_down(game_t *game)
@@ -25,6 +27,6 @@ void camera_register_rotate_down(game_t *game)
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
     handler->key_code = sfKeyK;
-    handler->handle_general = (handle_general_t)camera_rotate_down;
+    handler->handle_general = camera_rotate_down;
     game_add_event_handler(game, handler);
 }

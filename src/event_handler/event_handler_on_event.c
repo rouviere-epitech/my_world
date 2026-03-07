@@ -57,16 +57,16 @@ static int event_in_skeleton(sfEvent *event, sfVertexArray *skeleton)
 
 int event_handler_on_event(game_t *game,
     event_handler_t *handler,
-    sfEvent event)
+    sfEvent *event)
 {
-    if (event.type != handler->event_type)
+    if (event->type != handler->event_type)
         return SUCCESS;
-    if (is_key_event(event.type) && !event_key_matches(handler, &event))
+    if (is_key_event(event->type) && !event_key_matches(handler, event))
         return SUCCESS;
     if (handler->type == EVENT_HANDLER_TYPE_GENERAL)
-        return handler->handle_general(game, &event);
+        return handler->handle_general(game, event);
     if (handler->type == EVENT_HANDLER_TYPE_ELEMENT &&
-        event_in_skeleton(&event, handler->skeleton))
-        return handler->handle_element(game, &event, handler->element);
+        event_in_skeleton(event, handler->skeleton))
+        return handler->handle_element(game, event, handler->element);
     return SUCCESS;
 }

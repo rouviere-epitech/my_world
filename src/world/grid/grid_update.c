@@ -14,7 +14,8 @@ void grid_update(grid_t *grid, renderer_t *renderer)
     for (int y = 0; y < grid->size_y; y++) {
         for (int x = 0; x < grid->size_x; x++) {
             point = &grid->points[grid_point_pos(grid, x, y)];
-            point->projected_pos = renderer_project_point(renderer, point->pos);
+            point->projected_pos =
+                renderer_project_point(renderer, &point->pos);
         }
     }
 }

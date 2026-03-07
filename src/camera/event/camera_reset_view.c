@@ -8,12 +8,14 @@
 #include "renderer/renderer.h"
 #include "game/game.h"
 #include <unistd.h>
+#include "main.h"
 
-static void camera_reset_view(game_t *game, sfEvent *event)
+static int camera_reset_view(game_t *game, sfEvent *event)
 {
     (void)event;
     camera_default_view(game, &game->camera);
     write(1, "Camera reset\n", 13);
+    return SUCCESS;
 }
 
 void camera_register_reset_view(game_t *game)
@@ -25,6 +27,6 @@ void camera_register_reset_view(game_t *game)
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
     handler->key_code = sfKeySpace;
-    handler->handle_general = (handle_general_t)camera_reset_view;
+    handler->handle_general = camera_reset_view;
     game_add_event_handler(game, handler);
 }
