@@ -6,17 +6,17 @@
 */
 
 #include <SFML/Graphics.h>
-#include "renderer/renderer.h"
-#include "camera/camera.h"
 #include <math.h>
+#include "camera/camera.h"
+#include "renderer/renderer.h"
 
-sfVector2f renderer_project_point(renderer_t *renderer, int x, int y, int z)
+sfVector2f renderer_project_point(renderer_t *renderer, sfVector3f point)
 {
-    sfVector2f point;
+    sfVector2f projected_point;
 
-    point.x = cosf(renderer->camera->angle_x) * x -
-        cosf(renderer->camera->angle_x) * y;
-    point.y = sinf(renderer->camera->angle_y) * y +
-        sinf(renderer->camera->angle_y) * x - z;
-    return point;
+    projected_point.x = cosf(renderer->camera->angle_x) * point.x -
+                        cosf(renderer->camera->angle_x) * point.y;
+    projected_point.y = sinf(renderer->camera->angle_y) * point.y +
+                        sinf(renderer->camera->angle_y) * point.x - point.z;
+    return projected_point;
 }
