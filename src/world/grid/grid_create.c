@@ -29,6 +29,7 @@ static void grid_init_points(grid_t *grid)
 grid_t *grid_create(world_t *world)
 {
     grid_t *grid = malloc(sizeof(grid_t));
+
     if (!grid)
         return NULL;
     grid->size_x = world->size_x + 1;

@@ -13,6 +13,7 @@
 event_handler_t *event_handler_create()
 {
     event_handler_t *handler = malloc(sizeof(event_handler_t));
+
     if (!handler)
         return NULL;
     handler->type = 0;

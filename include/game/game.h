@@ -6,13 +6,13 @@
 */
 
 #ifndef GAME_H
-#define GAME_H
-#include "array.h"
-#include "camera/camera.h"
-#include "event_handler/event_handler.h"
-#include "game/contracts.h"
-#include "renderer/renderer.h"
-#include "world/world.h"
+    #define GAME_H
+    #include "array.h"
+    #include "camera/camera.h"
+    #include "event_handler/event_handler.h"
+    #include "game/contracts.h"
+    #include "renderer/renderer.h"
+    #include "world/world.h"
 
 typedef struct game_s {
     world_t world;

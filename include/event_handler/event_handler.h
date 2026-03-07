@@ -5,12 +5,12 @@
 ** Event handler structure and related function declarations
 */
 #ifndef EVENT_HANDLER_H
-#define EVENT_HANDLER_H
-#include <SFML/Graphics.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/Window/Event.h>
-#include <SFML/Window/Keyboard.h>
-#include "game/contracts.h"
+    #define EVENT_HANDLER_H
+    #include <SFML/Graphics.h>
+    #include <SFML/Graphics/Types.h>
+    #include <SFML/Window/Event.h>
+    #include <SFML/Window/Keyboard.h>
+    #include "game/contracts.h"
 
 typedef enum event_handler_type_e {
     EVENT_HANDLER_TYPE_GENERAL,
@@ -34,7 +34,7 @@ typedef struct event_handler_s {
 
 void handle_event(sfRenderWindow *window, sfEvent event);
 
-event_handler_t *event_handler_create();
+event_handler_t *event_handler_create(void);
 int event_handler_on_event(game_t *game,
     event_handler_t *handler,
     sfEvent event);

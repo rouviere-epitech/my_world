@@ -16,13 +16,10 @@ sfVector2f renderer_project_point(renderer_t *renderer, sfVector3f point)
     float zoom = renderer->camera->zoom;
 
     projected_point.x = (cosf(renderer->camera->angle.x) * point.x -
-                            cosf(renderer->camera->angle.y) * point.y) *
-                            zoom +
-                        renderer->camera->pos.x;
-    projected_point.y =
-        (sinf(renderer->camera->angle.y) * point.y +
-            sinf(renderer->camera->angle.x) * point.x - point.z) *
-            zoom +
+        cosf(renderer->camera->angle.y) * point.y) *
+        zoom + renderer->camera->pos.x;
+    projected_point.y = (sinf(renderer->camera->angle.y) * point.y +
+        sinf(renderer->camera->angle.x) * point.x - point.z) * zoom +
         renderer->camera->pos.y;
     return projected_point;
 }

@@ -17,14 +17,14 @@ static int is_key_event(sfEventType event_type)
 static int event_key_matches(event_handler_t *handler, sfEvent *event)
 {
     return handler->key_code == sfKeyUnknown ||
-           event->key.code == handler->key_code;
+        event->key.code == handler->key_code;
 }
 
 static int is_positional_event(sfEventType event_type)
 {
     return event_type == sfEvtMouseMoved ||
-           event_type == sfEvtMouseButtonPressed ||
-           event_type == sfEvtMouseButtonReleased;
+        event_type == sfEvtMouseButtonPressed ||
+        event_type == sfEvtMouseButtonReleased;
 }
 
 static int point_in_polygon(float px, float py, sfVertexArray *skeleton)
@@ -32,11 +32,12 @@ static int point_in_polygon(float px, float py, sfVertexArray *skeleton)
     size_t count = sfVertexArray_getVertexCount(skeleton);
     int inside = 0;
     size_t j = count - 1;
+    sfVector2f vi;
+    sfVector2f vj;
 
     for (size_t i = 0; i < count; i++) {
-        sfVector2f vi = sfVertexArray_getVertex(skeleton, i)->position;
-        sfVector2f vj = sfVertexArray_getVertex(skeleton, j)->position;
-
+        vi = sfVertexArray_getVertex(skeleton, i)->position;
+        vj = sfVertexArray_getVertex(skeleton, j)->position;
         if (((vi.y > py) != (vj.y > py)) &&
             (px < (vj.x - vi.x) * (py - vi.y) / (vj.y - vi.y) + vi.x))
             inside = !inside;
