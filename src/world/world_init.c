@@ -6,6 +6,7 @@
 */
 #include <stdlib.h>
 #include "main.h"
+#include "world/grid.h"
 #include "world/tile.h"
 #include "world/world.h"
 
@@ -34,6 +35,16 @@ static int world_create_tiles_line(world_t *world, int y)
     return SUCCESS;
 }
 
+static int world_init_tiles(world_t *world)
+{
+    world_setall_tiles_null(world);
+    for (int y = 0; y < world->size_y; y++) {
+        if (world_create_tiles_line(world, y) == ERROR)
+            return ERROR;
+    }
+    return SUCCESS;
+}
+
 int world_init(world_t *world, int size)
 {
     world->tiles = malloc(sizeof(tile_t *) * (size * size));
@@ -43,12 +54,14 @@ int world_init(world_t *world, int size)
     }
     world->size_x = size;
     world->size_y = size;
-    world_setall_tiles_null(world);
-    for (int y = 0; y < world->size_y; y++) {
-        if (world_create_tiles_line(world, y) == ERROR) {
-            world_clean(world);
-            return ERROR;
-        }
+    world->grid = grid_create(world);
+    if (!world->grid) {
+        world_clean(world);
+        return ERROR;
+    }
+    if (world_init_tiles(world) == ERROR) {
+        world_clean(world);
+        return ERROR;
     }
     return SUCCESS;
 }

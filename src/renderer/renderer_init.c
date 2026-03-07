@@ -12,7 +12,7 @@
 
 static sfRenderWindow *create_window(void)
 {
-    sfVideoMode mode = {800, 600, 32};
+    sfVideoMode mode = {WINDOW_WIDTH, WINDOW_HEIGHT, 64};
 
     return sfRenderWindow_create(mode, "MyWorld", sfResize | sfClose, NULL);
 }

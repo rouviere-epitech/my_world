@@ -8,6 +8,8 @@
     #define RENDERER_H
     #include <SFML/Graphics.h>
     #include <camera/camera.h>
+    #define WINDOW_WIDTH 1920
+    #define WINDOW_HEIGHT 1080
 
 typedef struct renderer_s {
     sfRenderWindow *window;

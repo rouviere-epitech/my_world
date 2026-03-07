@@ -5,6 +5,7 @@
 ** Function to clean a world and free its resources
 */
 #include <stdlib.h>
+#include "world/grid.h"
 #include "world/tile.h"
 #include "world/world.h"
 
@@ -17,5 +18,6 @@ void world_clean(world_t *world)
             tile_destroy(world->tiles[tile_pos(world, x, y)]);
         }
     }
+    grid_destroy(world->grid);
     free(world->tiles);
 }

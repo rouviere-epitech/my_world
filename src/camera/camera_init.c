@@ -5,11 +5,15 @@
 ** Function to init the camera
 */
 #include "camera/camera.h"
+#include "game/game.h"
+#include "renderer/renderer.h"
+#include "world/tile.h"
 
-void camera_init(camera_t *camera)
+void camera_init(game_t *game, camera_t *camera)
 {
-    camera->x = DEFAULT_CAMERA_X;
-    camera->y = DEFAULT_CAMERA_Y;
+    camera->x = DEFAULT_CAMERA_X + WINDOW_WIDTH / 2;
+    camera->y = DEFAULT_CAMERA_Y + WINDOW_HEIGHT / 2 -
+                (TILE_SIZE * game->world.size_y) / 2;
     camera->angle_x = DEFAULT_CAMERA_ANGLE_X;
     camera->angle_y = DEFAULT_CAMERA_ANGLE_Y;
     camera->zoom = DEFAULT_CAMERA_ZOOM;

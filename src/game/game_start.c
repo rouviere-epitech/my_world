@@ -10,7 +10,7 @@
 #include "main.h"
 #include "renderer/renderer.h"
 
-static void game_loop(game_t *game)
+static void game_start_loop(game_t *game)
 {
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
@@ -19,15 +19,17 @@ static void game_loop(game_t *game)
         while (sfRenderWindow_pollEvent(window, &event))
             handle_event(window, event);
         sfRenderWindow_clear(window, sfBlack);
+        world_update(game, &game->world);
+        world_render(game, &game->world);
         sfRenderWindow_display(window);
     }
 }
 
-int game_screen(void)
+int game_start(void)
 {
-    game_t *game = game_create(100);
+    game_t *game = game_create(10);
 
-    game_loop(game);
+    game_start_loop(game);
     game_destroy(game);
     return SUCCESS;
 }

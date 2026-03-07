@@ -19,7 +19,7 @@ typedef struct game_s {
 } game_t;
 
 game_t *game_create(int size);
+int game_start(void);
 void game_destroy(game_t *game);
-int game_screen(void);
 
 #endif /* GAME_H */

@@ -6,15 +6,20 @@
 */
 #ifndef WORLD_H
     #define WORLD_H
+    #include <SFML/Graphics/Types.h>
     #include "world/contracts.h"
+    #include "game/contracts.h"
 
 typedef struct world_s {
     int size_x;
     int size_y;
+    grid_t *grid;
     tile_t **tiles;
 } world_t;
 
 int world_init(world_t *world, int size);
+void world_update(game_t *game, world_t *world);
+void world_render(game_t *game, world_t *world);
 void world_clean(world_t *world);
 
 #endif /* WORLD_H */

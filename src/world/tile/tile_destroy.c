@@ -9,5 +9,6 @@
 
 void tile_destroy(tile_t *tile)
 {
+    sfVertexArray_destroy(tile->skeleton);
     free(tile);
 }

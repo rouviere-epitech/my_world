@@ -5,8 +5,8 @@
 ** main
 */
 
-#include "game/game.h"
 #include "main.h"
+#include "game/game.h"
 #include "utils.h"
 
 static int display_usage(void)
@@ -36,5 +36,5 @@ int main(int argc, char *argv[])
     if (argc != 1) {
         return display_error();
     }
-    return game_screen();
+    return game_start();
 }

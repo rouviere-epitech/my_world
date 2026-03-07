@@ -12,6 +12,7 @@
     #define DEFAULT_CAMERA_ZOOM 1.0f
     #define DEFAULT_CAMERA_ANGLE_X 0.785398f
     #define DEFAULT_CAMERA_ANGLE_Y 0.610865f
+    #include "game/contracts.h"
 
 typedef struct camera_s {
     int x;
@@ -21,6 +22,6 @@ typedef struct camera_s {
     float zoom;
 } camera_t;
 
-void camera_init(camera_t *camera);
+void camera_init(game_t *game, camera_t *camera);
 
 #endif /* CAMERA_H */

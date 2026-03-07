@@ -17,11 +17,11 @@ game_t *game_create(int size)
 
     if (!game)
         return NULL;
-    camera_init(&game->camera);
     if (world_init(&game->world, size) == ERROR) {
         game_destroy(game);
         return NULL;
     }
+    camera_init(game, &game->camera);
     if (renderer_init(&game->renderer, &game->camera) == ERROR) {
         game_destroy(game);
         return NULL;
