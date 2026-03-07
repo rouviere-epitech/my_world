@@ -15,5 +15,6 @@ void game_destroy(game_t *game)
         return;
     world_clean(&game->world);
     renderer_clean(&game->renderer);
+    array_destroy(game->event_handlers, 1);
     free(game);
 }

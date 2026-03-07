@@ -9,33 +9,33 @@
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/Window/Event.h>
-#include "game/game.h"
+#include "game/contracts.h"
 
 typedef enum event_handler_type_e {
     EVENT_HANDLER_TYPE_GENERAL,
     EVENT_HANDLER_TYPE_ELEMENT
 } event_handler_type_t;
 
+typedef int (*handle_general_t)(game_t *game, sfEvent *event);
+typedef int (*handle_element_t)(game_t *game, sfEvent *event, void *element);
+
 typedef struct event_handler_s {
     event_handler_type_t type;
     sfEventType event_type;
 
-    int (*handle_general)(game_t *game, sfEvent *event);
+    handle_general_t handle_general;
 
     void *element;
     sfVertexArray *skeleton;
-    int (*handle_element)(game_t *game, sfEvent *event, void *element);
+    handle_element_t handle_element;
 } event_handler_t;
 
 void handle_event(sfRenderWindow *window, sfEvent event);
 
-int game_add_general_event_handler(void);
-int game_add_sprite_event_handler(void);
-
-int event_handler_create_general(sfEventType event_type,
-    int (*handle_general)(game_t *game, sfEvent *event));
-int event_handler_create_element(sfEventType event_type,
-    int (*handle_sprite)(game_t *game, sfEvent *event, void *element),
+event_handler_t *event_handler_create_general(sfEventType event_type,
+    handle_general_t handle_general);
+event_handler_t *event_handler_create_element(sfEventType event_type,
+    handle_element_t handle_element,
     void *element,
     sfVertexArray *skeleton);
 

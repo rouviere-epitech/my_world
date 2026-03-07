@@ -5,6 +5,7 @@
 ** Function to create a game
 */
 #include <stdlib.h>
+#include "array.h"
 #include "camera/camera.h"
 #include "game/game.h"
 #include "main.h"
@@ -17,6 +18,12 @@ game_t *game_create(int size)
 
     if (!game)
         return NULL;
+    game->event_handlers =
+        array_create((array_element_destroy_t)event_handler_destroy);
+    if (!game->event_handlers) {
+        game_destroy(game);
+        return NULL;
+    }
     if (world_init(&game->world, size) == ERROR) {
         game_destroy(game);
         return NULL;

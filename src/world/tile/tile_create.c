@@ -8,6 +8,7 @@
 #include <SFML/Graphics/Color.h>
 #include <stdlib.h>
 #include "main.h"
+#include "world/grid.h"
 #include "world/tile.h"
 
 static int tile_create_skeleton(tile_t *tile)
@@ -27,7 +28,19 @@ static int tile_create_skeleton(tile_t *tile)
     return SUCCESS;
 }
 
-tile_t *tile_create(int x, int y)
+static void tile_set_corners(grid_t *grid, tile_t *tile)
+{
+    int x = 0;
+    int y = 0;
+
+    for (int i = 0; i < 4; i++) {
+        x = i == 0 || i == 3 ? tile->pos.x : tile->pos.x + 1;
+        y = i < 2 ? tile->pos.y : tile->pos.y + 1;
+        tile->corners[i] = &grid->points[grid_point_pos(grid, x, y)];
+    }
+}
+
+tile_t *tile_create(grid_t *grid, int x, int y)
 {
     tile_t *tile = malloc(sizeof(tile_t));
 
@@ -37,6 +50,7 @@ tile_t *tile_create(int x, int y)
     tile->pos.y = y;
     tile->pos.z = 0;
     tile->selected = 0;
+    tile_set_corners(grid, tile);
     if (tile_create_skeleton(tile) == ERROR) {
         free(tile);
         return NULL;

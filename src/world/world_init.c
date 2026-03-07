@@ -24,7 +24,7 @@ static int world_create_tiles_line(world_t *world, int y)
     tile_t *tile = NULL;
 
     for (int x = 0; x < world->size_x; x++) {
-        tile = tile_create(x, y);
+        tile = tile_create(world->grid, x, y);
         if (!tile)
             return ERROR;
         if (tile_set(world, x, y, tile) == ERROR) {
