@@ -9,5 +9,8 @@
     #include <stddef.h>
     #define ERROR 84
     #define SUCCESS 0
+    #define STDIN 0
+    #define STDOUT 1
+    #define STDERR 2
 
 #endif /* !MAIN_H */
