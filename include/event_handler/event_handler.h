@@ -27,4 +27,12 @@ typedef struct event_handler_s {
 
 void handle_event(sfRenderWindow *window, sfEvent event);
 
+int game_add_general_event_handler(void);
+int game_add_sprite_event_handler(void);
+int event_handler_create_general(void);
+int event_handler_create_sprite(void);
+int event_handler_on_event(game_t *game, event_handler_t *handler,
+    sfEvent event);
+void event_handler_destroy(event_handler_t *event_handler);
+
 #endif /* EVENT_HANDLER_H */
