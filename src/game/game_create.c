@@ -24,7 +24,7 @@ game_t *game_create(int size)
         game_destroy(game);
         return NULL;
     }
-    if (world_init(&game->world, size) == ERROR) {
+    if (world_init(game, size) == ERROR) {
         game_destroy(game);
         return NULL;
     }

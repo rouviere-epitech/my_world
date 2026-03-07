@@ -7,6 +7,7 @@
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/Color.h>
 #include <stdlib.h>
+#include "game/game.h"
 #include "main.h"
 #include "world/grid.h"
 #include "world/tile.h"
@@ -40,7 +41,7 @@ static void tile_set_corners(grid_t *grid, tile_t *tile)
     }
 }
 
-tile_t *tile_create(grid_t *grid, int x, int y)
+tile_t *tile_create(game_t *game, int x, int y)
 {
     tile_t *tile = malloc(sizeof(tile_t));
 
@@ -50,10 +51,11 @@ tile_t *tile_create(grid_t *grid, int x, int y)
     tile->pos.y = y;
     tile->pos.z = 0;
     tile->selected = 0;
-    tile_set_corners(grid, tile);
+    tile_set_corners(game->world.grid, tile);
     if (tile_create_skeleton(tile) == ERROR) {
         free(tile);
         return NULL;
     }
+    tile_register_toggle_select(game, tile);
     return tile;
 }

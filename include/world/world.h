@@ -17,7 +17,7 @@ typedef struct world_s {
     tile_t **tiles;
 } world_t;
 
-int world_init(world_t *world, int size);
+int world_init(game_t *game, int size);
 void world_update(game_t *game, world_t *world);
 void world_render(game_t *game, world_t *world);
 void world_clean(world_t *world);

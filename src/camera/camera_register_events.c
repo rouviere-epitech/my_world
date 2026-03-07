@@ -4,6 +4,7 @@
 ** File description:
 ** Function to register camera movement events
 */
+#include "camera/camera.h"
 #include "game/game.h"
 
 void camera_register_events(game_t *game)

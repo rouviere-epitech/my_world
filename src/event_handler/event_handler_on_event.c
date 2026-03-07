@@ -4,7 +4,7 @@
 ** File description:
 ** event_handler_on_event
 */
-
+#include <SFML/Graphics.h>
 #include <SFML/Window/Event.h>
 #include "event_handler/event_handler.h"
 #include "main.h"
@@ -27,17 +27,31 @@ static int is_positional_event(sfEventType event_type)
            event_type == sfEvtMouseButtonReleased;
 }
 
-static int event_in_element(sfEvent *event, void *element)
+static int point_in_polygon(float px, float py, sfVertexArray *skeleton)
 {
-    sfVector2f mouse_pos;
-    sfFloatRect bounds;
+    size_t count = sfVertexArray_getVertexCount(skeleton);
+    int inside = 0;
+    size_t j = count - 1;
 
-    if (!element || !is_positional_event(event->type))
+    for (size_t i = 0; i < count; i++) {
+        sfVector2f vi = sfVertexArray_getVertex(skeleton, i)->position;
+        sfVector2f vj = sfVertexArray_getVertex(skeleton, j)->position;
+
+        if (((vi.y > py) != (vj.y > py)) &&
+            (px < (vj.x - vi.x) * (py - vi.y) / (vj.y - vi.y) + vi.x))
+            inside = !inside;
+        j = i;
+    }
+    return inside;
+}
+
+static int event_in_skeleton(sfEvent *event, sfVertexArray *skeleton)
+{
+    if (!skeleton || !is_positional_event(event->type))
         return 0;
-    mouse_pos.x = event->mouseMove.x;
-    mouse_pos.y = event->mouseMove.y;
-    bounds = sfVertexArray_getBounds((sfVertexArray *)element);
-    return sfFloatRect_contains(&bounds, mouse_pos.x, mouse_pos.y);
+    return point_in_polygon((float)event->mouseButton.x,
+        (float)event->mouseButton.y,
+        skeleton);
 }
 
 int event_handler_on_event(game_t *game,
@@ -51,7 +65,7 @@ int event_handler_on_event(game_t *game,
     if (handler->type == EVENT_HANDLER_TYPE_GENERAL)
         return handler->handle_general(game, &event);
     if (handler->type == EVENT_HANDLER_TYPE_ELEMENT &&
-        event_in_element(&event, handler->element))
+        event_in_skeleton(&event, handler->skeleton))
         return handler->handle_element(game, &event, handler->element);
     return SUCCESS;
 }
