@@ -11,6 +11,7 @@
     #include "game/contracts.h"
     #include "world/contracts.h"
     #include "vector3i.h"
+    #include "camera/camera.h"
     #define BLOCK_SIZE 32
 
 static const int FACE_CORNER_INDICES[6][4] = {

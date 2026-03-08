@@ -8,6 +8,7 @@
 #include "world/block.h"
 #include "camera/camera.h"
 #include "SFML/System/Vector3.h"
+#include <math.h>
 
 float block_calculate_depth(block_t block, camera_t camera)
 {
