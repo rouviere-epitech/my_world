@@ -1,0 +1,30 @@
+/*
+** EPITECH PROJECT, 2026
+** renderer_is_point_visible.c
+** File description:
+** Function to check if a point is in the camera's view
+*/
+#include <SFML/Graphics.h>
+#include <stdbool.h>
+#include "camera/camera.h"
+#include "renderer/renderer.h"
+#include "utils.h"
+
+bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
+{
+    float zoom = renderer->camera->zoom;
+    camera_t *camera = renderer->camera;
+    sfVector3f relative;
+    sfVector3f rotated;
+
+    relative.x = point->x - camera->pos.x;
+    relative.y = point->y - camera->pos.y;
+    relative.z = point->z - camera->pos.z;
+    rotated = rotate_yaw_pitch(&relative, &camera->angle);
+    if (rotated.y <= 0.0f)
+        return false;
+    float px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;
+    float pz = -(rotated.z / rotated.y) * zoom + camera->pos_screen.y;
+    return (px >= 0 && px <= camera->pos_screen.x * 2 && pz >= 0 &&
+            pz <= camera->pos_screen.y * 2);
+}

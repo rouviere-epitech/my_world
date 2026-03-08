@@ -44,6 +44,7 @@ typedef enum face_type_e {
 typedef struct block_corner_s {
     vector3i_t pos;
     sfVector2f projected_pos;
+    bool visible;
 } block_corner_t;
 
 typedef struct block_face_s {
@@ -52,6 +53,7 @@ typedef struct block_face_s {
     block_corner_t *corners[4];
     bool occluded;
     bool front_facing;
+    bool visible;
 } block_face_t;
 
 typedef struct block_s {

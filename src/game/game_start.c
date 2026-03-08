@@ -4,6 +4,7 @@
 ** File description:
 ** Function to start the game loop
 */
+#include "camera/camera.h"
 #include "game/game.h"
 #include "main.h"
 #include "renderer/renderer.h"
@@ -12,14 +13,19 @@ static void game_start_loop(game_t *game)
 {
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
+    camera_t *camera = game->renderer.camera;
 
     while (sfRenderWindow_isOpen(window)) {
+        camera->updated_this_frame = false;
         while (sfRenderWindow_pollEvent(window, &event))
             game_on_event(game, &event);
-        sfRenderWindow_clear(window, sfWhite);
-        world_update(game, &game->world);
-        world_render(game, &game->world);
-        sfRenderWindow_display(window);
+        camera_update(game);
+        if (camera->updated_this_frame) {
+            sfRenderWindow_clear(window, sfWhite);
+            world_update(game, &game->world);
+            world_render(game, &game->world);
+            sfRenderWindow_display(window);
+        }
     }
 }
 

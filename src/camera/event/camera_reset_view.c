@@ -1,11 +1,11 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** camera_reset_view.c
 ** File description:
-** renderer_reset_view
+** Function to reset the camera view to default
 */
-#include "game/game.h"
 #include <unistd.h>
+#include "game/game.h"
 #include "main.h"
 
 static int camera_reset_view(game_t *game, sfEvent *event)
@@ -24,7 +24,7 @@ void camera_register_reset_view(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
-    handler->key_code = sfKeySpace;
+    handler->key_code = sfKeyR;
     handler->handle_general = camera_reset_view;
     game_add_event_handler(game, handler);
 }

@@ -1,10 +1,10 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** renderer_camera_move_down.c
 ** File description:
-** renderer_camera_move_down
+** Function to move the camera down
 */
-#include <unistd.h>
+#include <SFML/Window/Keyboard.h>
 #include "event_handler/event_handler.h"
 #include "game/game.h"
 #include "main.h"
@@ -13,8 +13,8 @@
 static int camera_move_down(game_t *game, sfEvent *event)
 {
     (void)event;
-    game->renderer.camera->pos.y -= 10;
-    write(1, "Camera moved down\n", 18);
+    game->renderer.camera->pos.z -= game->renderer.camera->speed;
+    game->renderer.camera->updated_this_frame = true;
     return SUCCESS;
 }
 
@@ -26,7 +26,7 @@ void camera_register_move_down(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
-    handler->key_code = sfKeyS;
+    handler->key_code = sfKeyLControl;
     handler->handle_general = camera_move_down;
     game_add_event_handler(game, handler);
 }

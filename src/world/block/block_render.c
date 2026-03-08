@@ -37,7 +37,8 @@ int block_render(game_t *game, block_t *block)
 
     for (int i = 0; i < 6; i++) {
         face = &block->faces[i];
-        if (!face->vertices || face->occluded || !face->front_facing)
+        if (!face->vertices || face->occluded || !face->visible ||
+            !face->front_facing)
             continue;
         sfRenderWindow_drawVertexArray(window, face->vertices, NULL);
         block_render_face_border(game, &block->faces[i]);

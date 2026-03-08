@@ -1,20 +1,22 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** camera_move_right.c
 ** File description:
-** camera_move_right
+** Function to move the camera right
 */
-
-#include "renderer/renderer.h"
-#include <unistd.h>
+#include <math.h>
 #include "game/game.h"
 #include "main.h"
+#include "renderer/renderer.h"
 
 static int camera_move_right(game_t *game, sfEvent *event)
 {
+    camera_t *camera = game->renderer.camera;
+
     (void)event;
-    game->renderer.camera->pos.x -= 10;
-    write(1, "Camera moved right\n", 19);
+    camera->pos.x += cosf(camera->angle.y) * camera->speed;
+    camera->pos.y += sinf(camera->angle.y) * camera->speed;
+    camera->updated_this_frame = true;
     return SUCCESS;
 }
 

@@ -24,7 +24,7 @@ static int create_face_vertices(block_face_t *face)
 {
     sfVertex vertex;
     const sfColor FACE_COLORS[6] =
-    {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
+        {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
 
     vertex.position.x = 0;
     vertex.position.y = 0;
@@ -60,12 +60,16 @@ static void update_face_occlusion(block_t *block, int face_index)
 
 static int create_faces(block_t *block)
 {
+    block_face_t *face = NULL;
+
     for (int i = 0; i < 6; i++) {
-        block->faces[i].front_facing = false;
-        block->faces[i].type = i;
+        face = &block->faces[i];
+        face->front_facing = false;
+        face->type = i;
         block->has_visible_faces = true;
         block->camera_depth = 0;
-        block->faces[i].occluded = false;
+        face->occluded = false;
+        face->visible = false;
         set_face_corners(block, i);
         if (create_face_vertices(&block->faces[i]) == ERROR)
             return ERROR;

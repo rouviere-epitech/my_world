@@ -1,23 +1,23 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** camera_move_left.c
 ** File description:
-** camera_move_left
+** Function to move the camera left
 */
-
-#include "renderer/renderer.h"
-#include <unistd.h>
+#include <math.h>
 #include "game/game.h"
 #include "main.h"
 
 static int camera_move_left(game_t *game, sfEvent *event)
 {
+    camera_t *camera = game->renderer.camera;
+
     (void)event;
-    game->renderer.camera->pos.x += 10;
-    write(1, "Camera moved left\n", 18);
+    camera->pos.x -= cosf(camera->angle.y) * camera->speed;
+    camera->pos.y -= sinf(camera->angle.y) * camera->speed;
+    camera->updated_this_frame = true;
     return SUCCESS;
 }
-
 void camera_register_move_left(game_t *game)
 {
     event_handler_t *handler = event_handler_create();

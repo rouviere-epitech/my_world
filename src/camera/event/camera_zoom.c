@@ -1,10 +1,9 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** camera_zoom.c
 ** File description:
-** renderer_zoom
+** Function to zoom the camera in and out with the mouse wheel
 */
-#include <unistd.h>
 #include "game/game.h"
 #include "main.h"
 

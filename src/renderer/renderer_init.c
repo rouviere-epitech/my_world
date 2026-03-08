@@ -13,11 +13,14 @@
 
 static sfRenderWindow *create_window(void)
 {
+    sfVector2i center = {WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2};
     sfVideoMode mode = {WINDOW_WIDTH, WINDOW_HEIGHT, 64};
     sfRenderWindow *window =
         sfRenderWindow_create(mode, "MyWorld", sfResize | sfClose, NULL);
 
     sfRenderWindow_setFramerateLimit(window, 60);
+    sfRenderWindow_setMouseCursorVisible(window, sfFalse);
+    sfMouse_setPositionRenderWindow(center, window);
     return window;
 }
 

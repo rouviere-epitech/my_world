@@ -21,6 +21,9 @@ void camera_default_view(game_t *game, camera_t *camera)
     camera->angle.x = DEFAULT_CAMERA_ANGLE_X;
     camera->angle.y = DEFAULT_CAMERA_ANGLE_Y;
     camera->angle.z = 0;
+    camera->sensitivity = 0.002f;
+    camera->updated_this_frame = true;
+    camera->speed = 1.0f;
 }
 
 void camera_init(game_t *game, camera_t *camera)

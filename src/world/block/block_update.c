@@ -12,11 +12,14 @@
 static void project_corners(renderer_t *renderer, block_t *block)
 {
     sfVector3f world_pos;
+    block_corner_t *corner = NULL;
 
     for (int i = 0; i < 8; i++) {
-        world_pos.x = block->corners[i].pos.x;
-        world_pos.y = block->corners[i].pos.y;
-        world_pos.z = block->corners[i].pos.z;
+        corner = &block->corners[i];
+        world_pos.x = corner->pos.x;
+        world_pos.y = corner->pos.y;
+        world_pos.z = corner->pos.z;
+        corner->visible = renderer_is_point_visible(renderer, &world_pos);
         block->corners[i].projected_pos =
             renderer_project_point(renderer, &world_pos);
     }
@@ -45,14 +48,36 @@ is_face_front_facing(camera_t *camera, block_t *block, face_type_t type)
     }
 }
 
-static void update_faces(camera_t *camera, block_t *block)
+static bool is_face_corners_visible(block_face_t *face)
+{
+    for (int i = 0; i < 4; i++) {
+        if (face->corners[i]->visible)
+            return true;
+    }
+    return false;
+}
+
+static void update_faces(game_t *game, block_t *block)
 {
     block_face_t *face = NULL;
     sfVertex *vertex = NULL;
+    bool projected_corners = false;
 
     for (int i = 0; i < 6; i++) {
         face = &block->faces[i];
-        face->front_facing = is_face_front_facing(camera, block, face->type);
+        if (face->occluded)
+            continue;
+        face->front_facing =
+            is_face_front_facing(game->renderer.camera, block, face->type);
+        if (!face->front_facing)
+            continue;
+        if (!projected_corners) {
+            project_corners(&game->renderer, block);
+            projected_corners = true;
+        }
+        face->visible = is_face_corners_visible(face);
+        if (!face->visible)
+            continue;
         for (int j = 0; j < 4; j++) {
             vertex = sfVertexArray_getVertex(face->vertices, j);
             vertex->position = face->corners[j]->projected_pos;
@@ -62,6 +87,5 @@ static void update_faces(camera_t *camera, block_t *block)
 
 void block_update(game_t *game, block_t *block)
 {
-    project_corners(&game->renderer, block);
-    update_faces(&game->camera, block);
+    update_faces(game, block);
 }

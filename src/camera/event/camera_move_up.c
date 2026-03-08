@@ -1,20 +1,18 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-200-MPL-2-1-myworld-3
+** camera_move_up.c
 ** File description:
-** camera_move_up
+** Function to move the camera up
 */
-
-#include "renderer/renderer.h"
-#include <unistd.h>
 #include "game/game.h"
 #include "main.h"
+#include "renderer/renderer.h"
 
 static int camera_move_up(game_t *game, sfEvent *event)
 {
     (void)event;
-    game->renderer.camera->pos.y += 10;
-    write(1, "Camera moved up\n", 16);
+    game->renderer.camera->pos.z += game->renderer.camera->speed;
+    game->renderer.camera->updated_this_frame = true;
     return SUCCESS;
 }
 
@@ -26,7 +24,7 @@ void camera_register_move_up(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtKeyPressed;
-    handler->key_code = sfKeyZ;
+    handler->key_code = sfKeySpace;
     handler->handle_general = camera_move_up;
     game_add_event_handler(game, handler);
 }

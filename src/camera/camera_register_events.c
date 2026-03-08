@@ -14,9 +14,7 @@ void camera_register_events(game_t *game)
     camera_register_move_up(game);
     camera_register_move_left(game);
     camera_register_move_right(game);
+    camera_register_move_front(game);
+    camera_register_move_back(game);
     camera_register_zoom(game);
-    camera_register_rotate_left(game);
-    camera_register_rotate_right(game);
-    camera_register_rotate_up(game);
-    camera_register_rotate_down(game);
 }
