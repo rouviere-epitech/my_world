@@ -1,0 +1,42 @@
+/*
+** EPITECH PROJECT, 2026
+** block_create.c
+** File description:
+** Block creation and initialization functions
+*/
+#include <stdlib.h>
+#include "main.h"
+#include "world/block.h"
+#include "world/contracts.h"
+
+static int create_faces(block_t *block)
+{
+    sfVertex vertex;
+
+    for (int i = 0; i < 6; i++) {
+        block->faces[i] = sfVertexArray_create();
+        if (!block->faces[i])
+            return ERROR;
+        sfVertexArray_setPrimitiveType(block->faces[i], sfQuads);
+        vertex.color = sfWhite;
+        for (int i = 0; i < 4; i++)
+            sfVertexArray_append(block->faces[i], vertex);
+    }
+    return SUCCESS;
+}
+
+block_t *block_create(sfVector3f pos)
+{
+    block_t *block = malloc(sizeof(block_t));
+
+    if (!block)
+        return NULL;
+    block->pos = pos;
+    for (int i = 0; i < 6; i++)
+        block->faces[i] = NULL;
+    if (create_faces(block) == ERROR) {
+        block_destroy(block);
+        return NULL;
+    }
+    return block;
+}

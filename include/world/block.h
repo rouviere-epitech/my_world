@@ -14,4 +14,7 @@ typedef struct block_s {
     sfVertexArray *faces[6];
 } block_t;
 
+block_t *block_create(sfVector3f pos);
+void block_destroy(block_t *block);
+
 #endif /* BLOCK_H */
