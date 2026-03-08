@@ -57,35 +57,36 @@ static bool is_face_corners_visible(block_face_t *face)
     return false;
 }
 
-static void update_faces(game_t *game, block_t *block)
+static void update_faces(game_t *game, block_t *block, block_face_t *face)
 {
-    block_face_t *face = NULL;
     sfVertex *vertex = NULL;
     bool projected_corners = false;
 
-    for (int i = 0; i < 6; i++) {
-        face = &block->faces[i];
-        if (face->occluded)
-            continue;
-        face->front_facing =
-            is_face_front_facing(game->renderer.camera, block, face->type);
-        if (!face->front_facing)
-            continue;
-        if (!projected_corners) {
-            project_corners(&game->renderer, block);
-            projected_corners = true;
-        }
-        face->visible = is_face_corners_visible(face);
-        if (!face->visible)
-            continue;
-        for (int j = 0; j < 4; j++) {
-            vertex = sfVertexArray_getVertex(face->vertices, j);
-            vertex->position = face->corners[j]->projected_pos;
-        }
+    if (face->occluded)
+        return;
+    face->front_facing =
+        is_face_front_facing(game->renderer.camera, block, face->type);
+    if (!face->front_facing)
+        return;
+    if (!projected_corners) {
+        project_corners(&game->renderer, block);
+        projected_corners = true;
+    }
+    face->visible = is_face_corners_visible(face);
+    if (!face->visible)
+        return;
+    for (int j = 0; j < 4; j++) {
+        vertex = sfVertexArray_getVertex(face->vertices, j);
+        vertex->position = face->corners[j]->projected_pos;
     }
 }
 
 void block_update(game_t *game, block_t *block)
 {
-    update_faces(game, block);
+    block_face_t *face = NULL;
+
+    for (int i = 0; i < 6; i++) {
+        face = &block->faces[i];
+        update_faces(game, block, face);
+    }
 }
