@@ -16,8 +16,8 @@ int camera_move_right(game_t *game)
 
     if (!sfKeyboard_isKeyPressed(sfKeyD))
         return SUCCESS;
-    camera->pos.x += cosf(camera->angle.y) * camera->speed * game->delta_time;
-    camera->pos.y += sinf(camera->angle.y) * camera->speed * game->delta_time;
+    camera->world_pos.x += cosf(camera->angle.y) * camera->speed * game->delta_time;
+    camera->world_pos.y += sinf(camera->angle.y) * camera->speed * game->delta_time;
     camera->updated_this_frame = true;
     return SUCCESS;
 }

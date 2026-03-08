@@ -9,14 +9,16 @@
     #define CAMERA_H
     #define DEFAULT_CAMERA_X 0
     #define DEFAULT_CAMERA_Y 0
+    #define DEFAULT_CAMERA_Z 0.2f
     #define DEFAULT_CAMERA_ZOOM 1.0f
-    #define DEFAULT_CAMERA_ANGLE_X 0.785398f
-    #define DEFAULT_CAMERA_ANGLE_Y 0.610865f
+    #define DEFAULT_CAMERA_ANGLE_X 0
+    #define DEFAULT_CAMERA_ANGLE_Y 0
     #include "game/contracts.h"
     #include <SFML/Graphics.h>
     #include <stdbool.h>
 
 typedef struct camera_s {
+    sfVector3f world_pos;
     sfVector3f pos;
     sfVector3f angle;
     sfVector2i pos_screen;
