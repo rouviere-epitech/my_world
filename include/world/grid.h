@@ -23,7 +23,7 @@ typedef struct grid_s {
 
 grid_t *grid_create(world_t *world);
 int grid_point_pos(grid_t *grid, int x, int y);
-void grid_update(grid_t *grid, renderer_t *renderer);
+void grid_update(world_t *world, grid_t *grid, renderer_t *renderer);
 void grid_destroy(grid_t *grid);
 
 #endif /* GRID_H */
