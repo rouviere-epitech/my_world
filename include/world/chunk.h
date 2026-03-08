@@ -13,6 +13,9 @@
 
 typedef struct chunk_s {
     array_t *blocks;
+    sfVector2i pos;
 } chunk_t;
+
+chunk_t *chunk_create(sfVector2i pos);
 
 #endif /* CHUNK_H */

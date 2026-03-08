@@ -6,6 +6,7 @@
 */
 #include <stdlib.h>
 #include "main.h"
+#include "vector3i.h"
 #include "world/block.h"
 #include "world/contracts.h"
 
@@ -25,7 +26,7 @@ static int create_faces(block_t *block)
     return SUCCESS;
 }
 
-block_t *block_create(sfVector3f pos)
+block_t *block_create(vector3i_t pos)
 {
     block_t *block = malloc(sizeof(block_t));
 

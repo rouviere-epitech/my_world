@@ -7,14 +7,15 @@
 #ifndef BLOCK_H
     #define BLOCK_H
     #include <SFML/Graphics.h>
+    #include "vector3i.h"
     #define BLOCK_SIZE 32
 
 typedef struct block_s {
-    sfVector3f pos;
     sfVertexArray *faces[6];
+    vector3i_t pos;
 } block_t;
 
-block_t *block_create(sfVector3f pos);
+block_t *block_create(vector3i_t pos);
 void block_destroy(block_t *block);
 
 #endif /* BLOCK_H */
