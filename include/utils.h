@@ -15,5 +15,6 @@ int my_strcmp(char *s1, char *s2);
 void blocks_quicksort(block_t **blocks, int low, int high);
 sfVector3f add_vectors(const sfVector3f *a, const sfVector3f *b);
 sfVector3f rotate_yaw_pitch(const sfVector3f *v, const sfVector3f *angles);
+float sfVector3f_distance(sfVector3f *a, sfVector3f *b);
 
 #endif /* UTILS_H */
