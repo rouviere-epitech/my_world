@@ -7,8 +7,11 @@
 #ifndef UTILS_H
     #define UTILS_H
 
+    #include "world/block.h"
+
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 int my_strcmp(char *s1, char *s2);
+void blocks_quicksort(block_t **blocks, int low, int high);
 
 #endif /* UTILS_H */
