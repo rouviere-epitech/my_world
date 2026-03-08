@@ -23,7 +23,7 @@ void camera_default_view(game_t *game, camera_t *camera)
     camera->angle.z = 0;
     camera->sensitivity = 0.002f;
     camera->updated_this_frame = true;
-    camera->speed = 1.0f;
+    camera->speed = 10.0f;
 }
 
 void camera_init(game_t *game, camera_t *camera)

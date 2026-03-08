@@ -11,6 +11,16 @@
 #include "game/game.h"
 #include "renderer/renderer.h"
 
+static void camera_handle_moves(game_t *game)
+{
+    camera_move_back(game);
+    camera_move_front(game);
+    camera_move_left(game);
+    camera_move_right(game);
+    camera_move_up(game);
+    camera_move_down(game);
+}
+
 static void normalize_angle(float *angle)
 {
     while (*angle > M_PI)
@@ -38,4 +48,5 @@ void camera_update(game_t *game)
         sfMouse_setPositionRenderWindow(camera->pos_screen, window);
         camera->updated_this_frame = true;
     }
+    camera_handle_moves(game);
 }
