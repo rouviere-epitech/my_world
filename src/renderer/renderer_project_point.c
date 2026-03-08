@@ -16,28 +16,28 @@ static sfVector3f rotate_yaw_pitch(const sfVector3f *v,
     sfVector3f result;
     float cos_y = cosf(angles->y);
     float sin_y = sinf(angles->y);
-    float x1 = cos_y * initial.x + sin_y * initial.z;
-    float z1 = -sin_y * initial.x + cos_y * initial.z;
+    float x1 = cos_y * initial.x + sin_y * initial.y;
+    float y1 = -sin_y * initial.x + cos_y * initial.y;
     float cos_x = cosf(angles->x);
     float sin_x = sinf(angles->x);
-    float y1 = cos_x * initial.y - sin_x * z1;
-    float z2 = sin_x * initial.y + cos_x * z1;
+    float z2 = cos_x * initial.z - sin_x * y1;
+    float y2 = sin_x * initial.z + cos_x * y1;
 
     result.x = x1;
-    result.y = y1;
+    result.y = y2;
     result.z = z2;
     return result;
 }
 
 static sfVector2f perspective_project(const sfVector3f *v,
     float zoom,
-    const sfVector2f *screen_center)
+    const sfVector2i *screen_center)
 {
     sfVector2f p;
-    float z = (v->z != 0) ? v->z : 0.0001f;
+    float depth = (v->y != 0) ? v->y : 0.0001f;
 
-    p.x = (v->x / z) * zoom + screen_center->x;
-    p.y = (v->y / z) * zoom + screen_center->y;
+    p.x = (v->x / depth) * zoom + screen_center->x;
+    p.y = -(v->z / depth) * zoom + screen_center->y;
     return p;
 }
 

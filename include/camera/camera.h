@@ -18,7 +18,7 @@
 typedef struct camera_s {
     sfVector3f pos;
     sfVector3f angle;
-    sfVector2f pos_screen;
+    sfVector2i pos_screen;
     float zoom;
 } camera_t;
 
