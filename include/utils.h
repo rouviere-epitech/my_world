@@ -13,6 +13,6 @@ int my_putstr(char const *str);
 int my_strlen(char const *str);
 int my_strcmp(char *s1, char *s2);
 void blocks_quicksort(block_t **blocks, int low, int high);
-sfVector3f add_vectors(sfVector3f a, sfVector3f b);
+sfVector3f add_vectors(const sfVector3f *a, const sfVector3f *b);
 
 #endif /* UTILS_H */

@@ -24,7 +24,7 @@ static int create_face_vertices(block_face_t *face)
 {
     sfVertex vertex;
     const sfColor FACE_COLORS[6] =
-        {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
+    {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
 
     vertex.position.x = 0;
     vertex.position.y = 0;

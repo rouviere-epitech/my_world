@@ -23,7 +23,6 @@ static void block_render_face_border(game_t *game, block_face_t *face)
     }
     border_vertices[4].position = border_vertices[0].position;
     border_vertices[4].color = sfBlack;
-
     sfRenderWindow_drawPrimitives(game->renderer.window,
         border_vertices,
         5,
