@@ -44,6 +44,8 @@ static int world_init_tiles(game_t *game)
         if (world_create_tiles_line(game, y) == ERROR)
             return ERROR;
     }
+    world_register_raise_selected_tiles(game);
+    world_register_lower_selected_tiles(game);
     return SUCCESS;
 }
 

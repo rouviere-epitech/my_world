@@ -16,7 +16,7 @@ static void game_start_loop(game_t *game)
     while (sfRenderWindow_isOpen(window)) {
         while (sfRenderWindow_pollEvent(window, &event))
             game_on_event(game, &event);
-        sfRenderWindow_clear(window, sfBlack);
+        sfRenderWindow_clear(window, sfWhite);
         world_update(game, &game->world);
         world_render(game, &game->world);
         sfRenderWindow_display(window);
