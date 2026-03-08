@@ -19,6 +19,8 @@ typedef struct game_s {
     camera_t camera;
     renderer_t renderer;
     array_t *event_handlers;
+    sfClock *clock;
+    float delta_time;
 } game_t;
 
 game_t *game_create(int size);

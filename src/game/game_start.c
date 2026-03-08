@@ -15,8 +15,11 @@ static void game_start_loop(game_t *game)
     sfRenderWindow *window = game->renderer.window;
     camera_t *camera = game->renderer.camera;
 
+    sfClock_restart(game->clock);
     while (sfRenderWindow_isOpen(window)) {
         camera->updated_this_frame = false;
+        game->delta_time =
+            sfClock_restart(game->clock).microseconds / 1000000.0f;
         while (sfRenderWindow_pollEvent(window, &event))
             game_on_event(game, &event);
         camera_update(game);

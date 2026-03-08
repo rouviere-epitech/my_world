@@ -13,6 +13,7 @@ void game_destroy(game_t *game)
 {
     if (!game)
         return;
+    sfClock_destroy(game->clock);
     world_clean(&game->world);
     renderer_clean(&game->renderer);
     array_destroy(game->event_handlers, 1);
