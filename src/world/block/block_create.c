@@ -49,8 +49,10 @@ update_face_occlusion(world_t *world, block_t *block, int face_index)
 {
     block_t *neighbor = block_get_neighbor(world, block, face_index);
 
-    if (!neighbor)
+    if (!neighbor) {
         block->faces[face_index].occluded = false;
+        return;
+    }
     block->faces[face_index].occluded = true;
     neighbor->faces[block_face_get_opposite(face_index)].occluded = true;
 }
