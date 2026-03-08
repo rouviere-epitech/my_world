@@ -7,14 +7,14 @@
 #ifndef WORLD_H
     #define WORLD_H
     #include <SFML/Graphics/Types.h>
+    #include "array.h"
     #include "world/contracts.h"
     #include "game/contracts.h"
 
 typedef struct world_s {
     int size_x;
     int size_y;
-    grid_t *grid;
-    tile_t **tiles;
+    array_t *chunks
 } world_t;
 
 int world_init(game_t *game, int size);
