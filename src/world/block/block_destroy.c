@@ -13,8 +13,8 @@ void block_destroy(block_t *block)
     if (!block)
         return;
     for (int i = 0; i < 6; i++) {
-        if (block->faces[i])
-            sfVertexArray_destroy(block->faces[i]);
+        if (block->faces[i].vertices)
+            sfVertexArray_destroy(block->faces[i].vertices);
     }
     free(block);
 }

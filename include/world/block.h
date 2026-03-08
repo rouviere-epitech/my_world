@@ -7,21 +7,44 @@
 #ifndef BLOCK_H
     #define BLOCK_H
     #include <SFML/Graphics.h>
-    #include "vector3i.h"
-    #include "game/contracts.h"
     #include <stdbool.h>
+    #include "game/contracts.h"
+    #include "vector3i.h"
     #define BLOCK_SIZE 32
+
+static const int FACE_CORNER_INDICES[6][4] = {
+    {0, 1, 2, 3},
+    {4, 5, 6, 7},
+    {0, 1, 5, 4},
+    {3, 2, 6, 7},
+    {0, 3, 7, 4},
+    {1, 2, 6, 5},
+};
+
+static const sfVector3f CORNERS[8] = {{0, 0, 0},
+    {1, 0, 0},
+    {1, 1, 0},
+    {0, 1, 0},
+    {0, 0, 1},
+    {1, 0, 1},
+    {1, 1, 1},
+    {0, 1, 1}};
+
+typedef struct block_corner_s {
+    vector3i_t pos;
+    sfVector2f projected_pos;
+} block_corner_t;
 
 typedef struct block_face_s {
     sfVertexArray *vertices;
-    vector3i_t *corners[4];
+    block_corner_t *corners[4];
     bool occluded;
     bool front_facing;
 } block_face_t;
 
 typedef struct block_s {
     block_face_t faces[6];
-    vector3i_t corners[8];
+    block_corner_t corners[8];
     vector3i_t pos;
     float camera_depth;
     bool has_visible_faces;

@@ -11,20 +11,47 @@
 #include "world/block.h"
 #include "world/contracts.h"
 
-static int create_faces(block_t *block)
+static void create_corners(block_t *block)
+{
+    for (int i = 0; i < 8; i++) {
+        block->corners[i].pos.x = block->pos.x + CORNERS[i].x;
+        block->corners[i].pos.y = block->pos.y + CORNERS[i].y;
+        block->corners[i].pos.z = block->pos.z + CORNERS[i].z;
+    }
+}
+
+static int create_face_vertices(block_face_t *face)
 {
     sfVertex vertex;
 
     vertex.position.x = 0;
     vertex.position.y = 0;
     vertex.color = sfGreen;
+    face->vertices = sfVertexArray_create();
+    if (!face->vertices)
+        return ERROR;
+    sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
+    for (int j = 0; j < 4; j++)
+        sfVertexArray_append(face->vertices, vertex);
+    return SUCCESS;
+}
+
+static void set_face_corners(block_t *block, int face_index)
+{
+    for (int i = 0; i < 4; i++) {
+        block->faces[face_index].corners[i] =
+            &block->corners[FACE_CORNER_INDICES[face_index][i]];
+    }
+}
+
+static int create_faces(block_t *block)
+{
     for (int i = 0; i < 6; i++) {
-        block->faces[i] = sfVertexArray_create();
-        if (!block->faces[i])
+        set_face_corners(block, i);
+        if (create_face_vertices(&block->faces[i]) == ERROR)
             return ERROR;
-        sfVertexArray_setPrimitiveType(block->faces[i], sfQuads);
-        for (int j = 0; j < 4; j++)
-            sfVertexArray_append(block->faces[i], vertex);
+        block->faces[i].occluded = false;
+        block->faces[i].front_facing = false;
     }
     return SUCCESS;
 }
@@ -37,7 +64,8 @@ block_t *block_create(vector3i_t *pos)
         return NULL;
     block->pos = *pos;
     for (int i = 0; i < 6; i++)
-        block->faces[i] = NULL;
+        block->faces[i].vertices = NULL;
+    create_corners(block);
     if (create_faces(block) == ERROR) {
         block_destroy(block);
         return NULL;
