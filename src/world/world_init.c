@@ -23,7 +23,7 @@ int world_init(game_t *game, int size)
         world_clean(world);
         return ERROR;
     }
-    chunk = chunk_create(&chunk_pos);
+    chunk = chunk_create(world, &chunk_pos);
     if (!chunk || array_push(world->chunks, chunk) == ERROR) {
         world_clean(world);
         return ERROR;

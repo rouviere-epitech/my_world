@@ -9,6 +9,7 @@
     #include <SFML/Graphics.h>
     #include <stdbool.h>
     #include "game/contracts.h"
+    #include "world/contracts.h"
     #include "vector3i.h"
     #define BLOCK_SIZE 32
 
@@ -30,12 +31,22 @@ static const sfVector3f CORNERS[8] = {{0, 0, 0},
     {1, 1, 1},
     {0, 1, 1}};
 
+typedef enum face_type_e {
+    FACE_BOTTOM,
+    FACE_TOP,
+    FACE_FRONT,
+    FACE_BACK,
+    FACE_LEFT,
+    FACE_RIGHT
+} face_type_t;
+
 typedef struct block_corner_s {
     vector3i_t pos;
     sfVector2f projected_pos;
 } block_corner_t;
 
 typedef struct block_face_s {
+    face_type_t type;
     sfVertexArray *vertices;
     block_corner_t *corners[4];
     bool occluded;
@@ -50,9 +61,11 @@ typedef struct block_s {
     bool has_visible_faces;
 } block_t;
 
-block_t *block_create(vector3i_t *pos);
+block_t *block_create(world_t *world, vector3i_t *pos);
 void block_update(game_t *game, block_t *block);
 int block_render(game_t *game, block_t *block);
 void block_destroy(block_t *block);
+block_t *block_get_neighbor(world_t *world, block_t *block, face_type_t face);
+face_type_t block_face_get_opposite(face_type_t type);
 
 #endif /* BLOCK_H */

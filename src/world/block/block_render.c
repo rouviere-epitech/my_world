@@ -11,38 +11,37 @@
 #include "world/block.h"
 #include "world/contracts.h"
 
-static void block_render_border(game_t *game, block_t *block)
+static void block_render_face_border(game_t *game, block_face_t *face)
 {
-    sfVertex vertex;
-    sfVertex *vertex_tmp;
-    sfVertexArray *border = sfVertexArray_create();
+    sfVertex border_vertices[5];
+    sfVertex *vertex = NULL;
 
-    if (!border)
-        return;
-    vertex.color = sfWhite;
-    sfVertexArray_setPrimitiveType(border, sfLines);
-    for (int i = 0; i < 6; i++) {
-        if (!block->faces[i].vertices)
-            continue;
-        for (int j = 0; j < 4; j++) {
-            vertex_tmp = sfVertexArray_getVertex(block->faces[i].vertices, j);
-            vertex.position = vertex_tmp->position;
-            sfVertexArray_append(border, vertex);
-        }
+    for (int i = 0; i < 4; i++) {
+        vertex = sfVertexArray_getVertex(face->vertices, i);
+        border_vertices[i].position = vertex->position;
+        border_vertices[i].color = sfBlack;
     }
-    sfRenderWindow_drawVertexArray(game->renderer.window, border, NULL);
-    sfVertexArray_destroy(border);
+    border_vertices[4].position = border_vertices[0].position;
+    border_vertices[4].color = sfBlack;
+
+    sfRenderWindow_drawPrimitives(game->renderer.window,
+        border_vertices,
+        5,
+        sfLinesStrip,
+        NULL);
 }
 
 int block_render(game_t *game, block_t *block)
 {
+    block_face_t *face = NULL;
+    sfRenderWindow *window = game->renderer.window;
+
     for (int i = 0; i < 6; i++) {
-        if (!block->faces[i].vertices)
+        face = &block->faces[i];
+        if (!face->vertices || face->occluded || !face->front_facing)
             continue;
-        sfRenderWindow_drawVertexArray(game->renderer.window,
-            block->faces[i].vertices,
-            NULL);
+        sfRenderWindow_drawVertexArray(window, face->vertices, NULL);
+        block_render_face_border(game, &block->faces[i]);
     }
-    block_render_border(game, block);
     return SUCCESS;
 }

@@ -9,6 +9,7 @@
     #include <SFML/Graphics.h>
     #include <array.h>
     #include "game/contracts.h"
+    #include "world/contracts.h"
     #define CHUNK_SIZE 16
     #define CHUNK_HEIGHT 256
 
@@ -17,7 +18,7 @@ typedef struct chunk_s {
     sfVector2i pos;
 } chunk_t;
 
-chunk_t *chunk_create(sfVector2i *pos);
+chunk_t *chunk_create(world_t *world, sfVector2i *pos);
 void chunk_update(game_t *game, chunk_t *chunk);
 void chunk_render(game_t *game, chunk_t *chunk);
 void chunk_destroy(chunk_t *chunk);

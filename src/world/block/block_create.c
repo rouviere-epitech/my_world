@@ -44,29 +44,46 @@ static void set_face_corners(block_t *block, int face_index)
     }
 }
 
-static int create_faces(block_t *block)
+static void
+update_face_occlusion(world_t *world, block_t *block, int face_index)
+{
+    block_t *neighbor = block_get_neighbor(world, block, face_index);
+
+    if (!neighbor)
+        block->faces[face_index].occluded = false;
+    block->faces[face_index].occluded = true;
+    neighbor->faces[block_face_get_opposite(face_index)].occluded = true;
+}
+
+static int create_faces(world_t *world, block_t *block)
 {
     for (int i = 0; i < 6; i++) {
         set_face_corners(block, i);
         if (create_face_vertices(&block->faces[i]) == ERROR)
             return ERROR;
-        block->faces[i].occluded = false;
         block->faces[i].front_facing = false;
+        block->faces[i].type = i;
+        block->has_visible_faces = true;
+        block->camera_depth = 0;
+        block->faces[i].occluded = false;
+        update_face_occlusion(world, block, i);
     }
     return SUCCESS;
 }
 
-block_t *block_create(vector3i_t *pos)
+block_t *block_create(world_t *world, vector3i_t *pos)
 {
     block_t *block = malloc(sizeof(block_t));
 
     if (!block)
         return NULL;
     block->pos = *pos;
+    block->camera_depth = 0;
+    block->has_visible_faces = false;
     for (int i = 0; i < 6; i++)
         block->faces[i].vertices = NULL;
     create_corners(block);
-    if (create_faces(block) == ERROR) {
+    if (create_faces(world, block) == ERROR) {
         block_destroy(block);
         return NULL;
     }
