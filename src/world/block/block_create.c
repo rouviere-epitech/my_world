@@ -4,6 +4,7 @@
 ** File description:
 ** Block creation and initialization functions
 */
+#include <SFML/Graphics/Color.h>
 #include <stdlib.h>
 #include "main.h"
 #include "vector3i.h"
@@ -19,7 +20,7 @@ static int create_faces(block_t *block)
         if (!block->faces[i])
             return ERROR;
         sfVertexArray_setPrimitiveType(block->faces[i], sfQuads);
-        vertex.color = sfWhite;
+        vertex.color = sfGreen;
         for (int i = 0; i < 4; i++)
             sfVertexArray_append(block->faces[i], vertex);
     }

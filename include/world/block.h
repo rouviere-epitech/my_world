@@ -8,6 +8,7 @@
     #define BLOCK_H
     #include <SFML/Graphics.h>
     #include "vector3i.h"
+    #include "game/contracts.h"
     #define BLOCK_SIZE 32
 
 typedef struct block_s {
@@ -16,6 +17,8 @@ typedef struct block_s {
 } block_t;
 
 block_t *block_create(vector3i_t pos);
+void block_update(game_t *game, block_t *block);
+int block_render(game_t *game, block_t *block);
 void block_destroy(block_t *block);
 
 #endif /* BLOCK_H */

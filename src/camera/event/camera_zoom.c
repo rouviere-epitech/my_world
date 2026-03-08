@@ -4,8 +4,6 @@
 ** File description:
 ** renderer_zoom
 */
-
-#include "renderer/renderer.h"
 #include <unistd.h>
 #include "game/game.h"
 #include "main.h"

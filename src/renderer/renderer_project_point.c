@@ -30,14 +30,14 @@ static sfVector3f rotate_yaw_pitch(const sfVector3f *v,
 }
 
 static sfVector2f perspective_project(const sfVector3f *v,
-    float focal,
+    float zoom,
     const sfVector2f *screen_center)
 {
     sfVector2f p;
     float z = (v->z != 0) ? v->z : 0.0001f;
 
-    p.x = (v->x / z) * focal + screen_center->x;
-    p.y = (v->y / z) * focal + screen_center->y;
+    p.x = (v->x / z) * zoom + screen_center->x;
+    p.y = (v->y / z) * zoom + screen_center->y;
     return p;
 }
 
@@ -45,10 +45,11 @@ sfVector2f renderer_project_point(renderer_t *renderer, const sfVector3f *point)
 {
     sfVector3f relative;
     sfVector3f rotated;
+    float zoom = renderer->camera->zoom;
 
     relative.x = point->x - renderer->camera->pos.x;
     relative.y = point->y - renderer->camera->pos.y;
     relative.z = point->z - renderer->camera->pos.z;
     rotated = rotate_yaw_pitch(&relative, &renderer->camera->angle);
-    return perspective_project(&rotated, 500.0f, &renderer->camera->pos_screen);
+    return perspective_project(&rotated, zoom, &renderer->camera->pos_screen);
 }

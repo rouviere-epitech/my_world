@@ -4,8 +4,6 @@
 ** File description:
 ** renderer_reset_view
 */
-
-#include "renderer/renderer.h"
 #include "game/game.h"
 #include <unistd.h>
 #include "main.h"
