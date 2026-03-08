@@ -23,7 +23,7 @@ typedef struct block_s {
     block_face_t faces[6];
     vector3i_t corners[8];
     vector3i_t pos;
-    float distance_to_camera;
+    float camera_depth;
     bool has_visible_faces;
 } block_t;
 
