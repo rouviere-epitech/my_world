@@ -23,10 +23,12 @@ static void create_corners(block_t *block)
 static int create_face_vertices(block_face_t *face)
 {
     sfVertex vertex;
+    const sfColor FACE_COLORS[6] =
+        {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
 
     vertex.position.x = 0;
     vertex.position.y = 0;
-    vertex.color = sfGreen;
+    vertex.color = FACE_COLORS[face->type];
     face->vertices = sfVertexArray_create();
     if (!face->vertices)
         return ERROR;
@@ -44,10 +46,9 @@ static void set_face_corners(block_t *block, int face_index)
     }
 }
 
-static void
-update_face_occlusion(world_t *world, block_t *block, int face_index)
+static void update_face_occlusion(block_t *block, int face_index)
 {
-    block_t *neighbor = block_get_neighbor(world, block, face_index);
+    block_t *neighbor = block_get_neighbor(block, face_index);
 
     if (!neighbor) {
         block->faces[face_index].occluded = false;
@@ -57,18 +58,18 @@ update_face_occlusion(world_t *world, block_t *block, int face_index)
     neighbor->faces[block_face_get_opposite(face_index)].occluded = true;
 }
 
-static int create_faces(world_t *world, block_t *block)
+static int create_faces(block_t *block)
 {
     for (int i = 0; i < 6; i++) {
-        set_face_corners(block, i);
-        if (create_face_vertices(&block->faces[i]) == ERROR)
-            return ERROR;
         block->faces[i].front_facing = false;
         block->faces[i].type = i;
         block->has_visible_faces = true;
         block->camera_depth = 0;
         block->faces[i].occluded = false;
-        update_face_occlusion(world, block, i);
+        set_face_corners(block, i);
+        if (create_face_vertices(&block->faces[i]) == ERROR)
+            return ERROR;
+        update_face_occlusion(block, i);
     }
     return SUCCESS;
 }
@@ -82,10 +83,11 @@ block_t *block_create(world_t *world, vector3i_t *pos)
     block->pos = *pos;
     block->camera_depth = 0;
     block->has_visible_faces = false;
+    block->world = world;
     for (int i = 0; i < 6; i++)
         block->faces[i].vertices = NULL;
     create_corners(block);
-    if (create_faces(world, block) == ERROR) {
+    if (create_faces(block) == ERROR) {
         block_destroy(block);
         return NULL;
     }

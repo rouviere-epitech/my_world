@@ -25,21 +25,24 @@ static void project_corners(renderer_t *renderer, block_t *block)
 static bool
 is_face_front_facing(camera_t *camera, block_t *block, face_type_t type)
 {
+    sfVector3f dir = {camera->pos.x - (block->pos.x + 0.5f),
+        camera->pos.y - (block->pos.y + 0.5f),
+        camera->pos.z - (block->pos.z + 0.5f)};
+
     switch (type) {
         case FACE_FRONT:
-            return camera->pos.y < block->pos.y;
+            return dir.y < 0;
         case FACE_BACK:
-            return camera->pos.y > block->pos.y + 1;
+            return dir.y > 0;
         case FACE_LEFT:
-            return camera->pos.x < block->pos.x;
+            return dir.x < 0;
         case FACE_RIGHT:
-            return camera->pos.x > block->pos.x + 1;
+            return dir.x > 0;
         case FACE_BOTTOM:
-            return camera->pos.z < block->pos.z;
+            return dir.z < 0;
         case FACE_TOP:
-            return camera->pos.z > block->pos.z + 1;
+            return dir.z > 0;
     }
-    return false;
 }
 
 static void update_faces(camera_t *camera, block_t *block)

@@ -7,16 +7,16 @@
 #include "world/block.h"
 #include "world/world.h"
 
-block_t *block_get_neighbor(world_t *world, block_t *block, face_type_t face)
+block_t *block_get_neighbor(block_t *block, face_type_t face)
 {
     vector3i_t neighbor_pos = block->pos;
 
     switch (face) {
         case FACE_FRONT:
-            neighbor_pos.y += 1;
+            neighbor_pos.y -= 1;
             break;
         case FACE_BACK:
-            neighbor_pos.y -= 1;
+            neighbor_pos.y += 1;
             break;
         case FACE_LEFT:
             neighbor_pos.x -= 1;
@@ -31,5 +31,5 @@ block_t *block_get_neighbor(world_t *world, block_t *block, face_type_t face)
             neighbor_pos.z += 1;
             break;
     }
-    return world_get_block_at(world, &neighbor_pos);
+    return world_get_block_at(block->world, &neighbor_pos);
 }

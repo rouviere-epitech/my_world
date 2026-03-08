@@ -59,13 +59,14 @@ typedef struct block_s {
     vector3i_t pos;
     float camera_depth;
     bool has_visible_faces;
+    world_t *world;
 } block_t;
 
 block_t *block_create(world_t *world, vector3i_t *pos);
 void block_update(game_t *game, block_t *block);
 int block_render(game_t *game, block_t *block);
 void block_destroy(block_t *block);
-block_t *block_get_neighbor(world_t *world, block_t *block, face_type_t face);
+block_t *block_get_neighbor(block_t *block, face_type_t face);
 face_type_t block_face_get_opposite(face_type_t type);
 
 #endif /* BLOCK_H */
