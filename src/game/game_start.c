@@ -8,12 +8,14 @@
 #include "game/game.h"
 #include "main.h"
 #include "renderer/renderer.h"
+#include "ui/ui.h"
 
 static void game_start_loop(game_t *game)
 {
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
     camera_t *camera = game->renderer.camera;
+    ui_element_t *raise_button = ui_create_place_button();
 
     sfClock_restart(game->clock);
     while (sfRenderWindow_isOpen(window)) {
@@ -27,6 +29,7 @@ static void game_start_loop(game_t *game)
             sfRenderWindow_clear(window, sfWhite);
             world_update(game, &game->world);
             world_render(game, &game->world);
+            ui_render(game, raise_button);
             sfRenderWindow_display(window);
         }
     }
