@@ -10,12 +10,12 @@
 #include "renderer/renderer.h"
 #include "ui/ui.h"
 
-static void game_start_loop(game_t *game)
+static void game_start_loop(game_t *game, ui_image_t *hand)
 {
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
     camera_t *camera = game->renderer.camera;
-    ui_element_t *raise_button = ui_create_place_button();
+    ui_element_t *place_button = ui_create_place_button();
 
     sfClock_restart(game->clock);
     while (sfRenderWindow_isOpen(window)) {
@@ -29,7 +29,8 @@ static void game_start_loop(game_t *game)
             sfRenderWindow_clear(window, sfWhite);
             world_update(game, &game->world);
             world_render(game, &game->world);
-            ui_render(game, raise_button);
+            ui_render(game, place_button);
+            ui_render_image(game, hand);
             sfRenderWindow_display(window);
         }
     }
@@ -38,8 +39,13 @@ static void game_start_loop(game_t *game)
 int game_start(void)
 {
     game_t *game = game_create(10);
+    sfVector2f hand_pos = {1920, 1080};
+    sfVector2f hand_scale = {0.8, 0.8};
+    ui_image_t *hand = ui_image_create("assets/hand.png",
+        &hand_pos, &hand_scale);
 
-    game_start_loop(game);
+    game_start_loop(game, hand);
+    ui_image_destroy(hand);
     game_destroy(game);
     return SUCCESS;
 }

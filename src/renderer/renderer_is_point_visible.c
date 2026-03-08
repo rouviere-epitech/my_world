@@ -16,6 +16,8 @@ bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
     camera_t *camera = renderer->camera;
     sfVector3f relative;
     sfVector3f rotated;
+    float px = 0.0f;
+    float pz = 0.0f;
 
     relative.x = point->x - camera->pos.x;
     relative.y = point->y - camera->pos.y;
@@ -23,8 +25,8 @@ bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
     rotated = rotate_yaw_pitch(&relative, &camera->angle);
     if (rotated.y <= 0.0f)
         return false;
-    float px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;
-    float pz = -(rotated.z / rotated.y) * zoom + camera->pos_screen.y;
+    px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;
+    pz = -(rotated.z / rotated.y) * zoom + camera->pos_screen.y;
     return (px >= 0 && px <= camera->pos_screen.x * 2 && pz >= 0 &&
-            pz <= camera->pos_screen.y * 2);
+        pz <= camera->pos_screen.y * 2);
 }
