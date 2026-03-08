@@ -4,6 +4,7 @@
 ** File description:
 ** Function to register all items in the registry
 */
+#define _DEFAULT_SOURCE
 #include <dirent.h>
 #include <stdio.h>
 #include "main.h"
