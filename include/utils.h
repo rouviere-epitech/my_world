@@ -20,5 +20,6 @@ float sfvector3f_distance(sfVector3f *a, sfVector3f *b);
 bool vector3i_cmp(const vector3i_t *a, const vector3i_t *b);
 float vector3i_distance(vector3i_t *a, vector3i_t *b);
 vector3i_t get_block_pos_from_vector(sfVector3f *vector);
+int get_procedural_height(int x, int y);
 
 #endif /* UTILS_H */

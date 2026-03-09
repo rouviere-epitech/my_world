@@ -21,7 +21,7 @@ static chunk_t *create_chunk_from_pos(game_t *game, sfVector2i *chunk_pos)
         chunk_destroy(chunk);
         return NULL;
     }
-    chunk_init_platform(game, chunk);
+    chunk_init(game, chunk);
     return chunk;
 }
 
