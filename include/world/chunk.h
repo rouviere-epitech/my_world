@@ -19,7 +19,7 @@ typedef struct chunk_s {
 } chunk_t;
 
 chunk_t *chunk_create(sfVector2i *pos);
-int chunk_init_platform(world_t *world, chunk_t *chunk);
+int chunk_init_platform(game_t *game, chunk_t *chunk);
 void chunk_update(game_t *game, chunk_t *chunk);
 void chunk_render(game_t *game, chunk_t *chunk);
 void chunk_destroy(chunk_t *chunk);

@@ -28,6 +28,6 @@ int world_init(game_t *game, int size)
         world_clean(world);
         return ERROR;
     }
-    chunk_init_platform(world, chunk);
+    chunk_init_platform(game, chunk);
     return SUCCESS;
 }

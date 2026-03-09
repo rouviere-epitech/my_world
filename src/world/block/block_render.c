@@ -40,7 +40,7 @@ int block_render(game_t *game, block_t *block)
         if (!face->vertices || face->occluded || !face->visible ||
             !face->front_facing)
             continue;
-        sfRenderWindow_drawVertexArray(window, face->vertices, NULL);
+        sfRenderWindow_drawVertexArray(window, face->vertices, &face->states);
         block_render_face_border(game, &block->faces[i]);
     }
     return SUCCESS;

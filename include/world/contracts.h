@@ -10,5 +10,6 @@
 typedef struct world_s world_t;
 typedef struct block_s block_t;
 typedef struct chunk_s chunk_t;
+typedef enum face_type_e face_type_t;
 
 #endif /* WORLD_CONTRACTS_H */

@@ -8,6 +8,7 @@
     #define ITEM_H
     #include <SFML/Graphics.h>
     #include <stdbool.h>
+    #include "world/contracts.h"
 
 typedef struct block_texture_s {
     sfTexture *top;
@@ -33,5 +34,6 @@ item_t *item_create(const char *dir_path, const char *name);
 int item_load_resource(item_t *item, const char *dir_path);
 void item_destroy(item_t *item);
 void free_block_texture(block_texture_t *bt);
+sfTexture *item_get_face_texture(item_t *item, face_type_t face);
 
 #endif /* ITEM_H */

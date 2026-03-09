@@ -18,6 +18,9 @@ static int game_create_init(game_t *game, int size)
         array_create((array_element_destroy_t)event_handler_destroy);
     if (!game->event_handlers)
         return ERROR;
+    game->registry = registry_create();
+    if (!game->registry || registry_register_all(game->registry) == ERROR)
+        return ERROR;
     if (world_init(game, size) == ERROR)
         return ERROR;
     camera_init(game, &game->camera);
@@ -26,9 +29,6 @@ static int game_create_init(game_t *game, int size)
     game_register_window_close(game);
     game->clock = sfClock_create();
     if (!game->clock)
-        return ERROR;
-    game->registry = registry_create();
-    if (!game->registry || registry_register_all(game->registry) == ERROR)
         return ERROR;
     return SUCCESS;
 }

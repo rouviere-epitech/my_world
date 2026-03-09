@@ -4,9 +4,12 @@
 ** File description:
 ** Block creation and initialization functions
 */
-#include <SFML/Graphics/Color.h>
+#include <SFML/Graphics.h>
+#include <SFML/Graphics/BlendMode.h>
+#include <SFML/Graphics/Transform.h>
 #include <stdlib.h>
 #include "main.h"
+#include "registry/item.h"
 #include "vector3i.h"
 #include "world/block.h"
 #include "world/contracts.h"
@@ -20,21 +23,29 @@ static void create_corners(block_t *block)
     }
 }
 
-static int create_face_vertices(block_face_t *face)
+static int create_face_vertices(block_t *block, face_type_t face_type)
 {
+    block_face_t *face = &block->faces[face_type];
+    sfTexture *texture = item_get_face_texture(block->item, face_type);
+    sfVector2u texture_size = sfTexture_getSize(texture);
     sfVertex vertex;
-    const sfColor FACE_COLORS[6] =
-    {sfRed, sfGreen, sfBlue, sfYellow, sfCyan, sfMagenta};
 
+    face->states.texture = texture;
+    face->states.blendMode = sfBlendAlpha;
+    face->states.transform = sfTransform_Identity;
+    face->states.shader = NULL;
     vertex.position.x = 0;
     vertex.position.y = 0;
-    vertex.color = FACE_COLORS[face->type];
+    vertex.color = sfWhite;
     face->vertices = sfVertexArray_create();
     if (!face->vertices)
         return ERROR;
     sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
-    for (int j = 0; j < 4; j++)
+    for (int i = 0; i < 4; i++) {
+        vertex.texCoords.x = (i == 0 || i == 3) ? 0 : texture_size.x;
+        vertex.texCoords.y = (i == 0 || i == 1) ? 0 : texture_size.y;
         sfVertexArray_append(face->vertices, vertex);
+    }
     return SUCCESS;
 }
 
@@ -71,14 +82,14 @@ static int create_faces(block_t *block)
         face->occluded = false;
         face->visible = false;
         set_face_corners(block, i);
-        if (create_face_vertices(&block->faces[i]) == ERROR)
+        if (create_face_vertices(block, i) == ERROR)
             return ERROR;
         update_face_occlusion(block, i);
     }
     return SUCCESS;
 }
 
-block_t *block_create(world_t *world, vector3i_t *pos)
+block_t *block_create(world_t *world, vector3i_t *pos, item_t *item)
 {
     block_t *block = malloc(sizeof(block_t));
 
@@ -88,6 +99,7 @@ block_t *block_create(world_t *world, vector3i_t *pos)
     block->camera_depth = 0;
     block->has_visible_faces = false;
     block->world = world;
+    block->item = item;
     for (int i = 0; i < 6; i++)
         block->faces[i].vertices = NULL;
     create_corners(block);

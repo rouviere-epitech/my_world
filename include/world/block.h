@@ -12,6 +12,7 @@
     #include "world/contracts.h"
     #include "vector3i.h"
     #include "camera/camera.h"
+    #include "registry/item.h"
     #define BLOCK_SIZE 32
 
 static const int FACE_CORNER_INDICES[6][4] = {
@@ -51,12 +52,14 @@ typedef struct block_face_s {
     face_type_t type;
     sfVertexArray *vertices;
     block_corner_t *corners[4];
+    sfRenderStates states;
     bool occluded;
     bool front_facing;
     bool visible;
 } block_face_t;
 
 typedef struct block_s {
+    item_t *item;
     block_face_t faces[6];
     block_corner_t corners[8];
     vector3i_t pos;
@@ -65,7 +68,7 @@ typedef struct block_s {
     world_t *world;
 } block_t;
 
-block_t *block_create(world_t *world, vector3i_t *pos);
+block_t *block_create(world_t *world, vector3i_t *pos, item_t *item);
 void block_update(game_t *game, block_t *block);
 int block_render(game_t *game, block_t *block);
 void block_destroy(block_t *block);
