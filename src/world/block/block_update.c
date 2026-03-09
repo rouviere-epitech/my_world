@@ -20,7 +20,8 @@ static void project_corners(renderer_t *renderer, block_t *block)
         pos.y = corner->pos.y;
         pos.z = corner->pos.z;
         corner->visible = renderer_is_point_visible(renderer, &pos);
-        renderer_project_point(renderer, &pos,
+        renderer_project_point(renderer,
+            &pos,
             &block->corners[i].projected_pos);
     }
 }
@@ -60,7 +61,6 @@ static bool is_face_corners_visible(block_face_t *face)
 static void update_faces(game_t *game, block_t *block, block_face_t *face)
 {
     sfVertex *vertex = NULL;
-    bool projected_corners = false;
 
     if (face->occluded)
         return;
@@ -68,10 +68,6 @@ static void update_faces(game_t *game, block_t *block, block_face_t *face)
         is_face_front_facing(game->renderer.camera, block, face->type);
     if (!face->front_facing)
         return;
-    if (!projected_corners) {
-        project_corners(&game->renderer, block);
-        projected_corners = true;
-    }
     face->visible = is_face_corners_visible(face);
     if (!face->visible)
         return;
@@ -83,11 +79,8 @@ static void update_faces(game_t *game, block_t *block, block_face_t *face)
 
 void block_update(game_t *game, block_t *block)
 {
-    block_face_t *face = NULL;
-
-    for (int i = 0; i < 6; i++) {
-        face = &block->faces[i];
-        update_faces(game, block, face);
-    }
+    project_corners(&game->renderer, block);
+    for (int i = 0; i < 6; i++)
+        update_faces(game, block, &block->faces[i]);
     block->camera_depth = block_calculate_depth(block, game->renderer.camera);
 }
