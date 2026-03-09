@@ -32,14 +32,14 @@ static int point_in_polygon(float px, float py, sfVertexArray *skeleton)
     size_t count = sfVertexArray_getVertexCount(skeleton);
     int inside = 0;
     size_t j = count - 1;
-    sfVector2f vi;
-    sfVector2f vj;
+    const sfVector2f *vi;
+    const sfVector2f *vj;
 
     for (size_t i = 0; i < count; i++) {
-        vi = sfVertexArray_getVertex(skeleton, i)->position;
-        vj = sfVertexArray_getVertex(skeleton, j)->position;
-        if (((vi.y > py) != (vj.y > py)) &&
-            (px < (vj.x - vi.x) * (py - vi.y) / (vj.y - vi.y) + vi.x))
+        vi = &sfVertexArray_getVertex(skeleton, i)->position;
+        vj = &sfVertexArray_getVertex(skeleton, j)->position;
+        if (((vi->y > py) != (vj->y > py)) &&
+            (px < (vj->x - vi->x) * (py - vi->y) / (vj->y - vi->y) + vi->x))
             inside = !inside;
         j = i;
     }

@@ -4,34 +4,34 @@
 ** File description:
 ** main
 */
-
 #include "main.h"
+#include <stdio.h>
+#include <string.h>
 #include "game/game.h"
-#include "utils.h"
 
 static int display_usage(void)
 {
-    if (my_putstr("World simulation\n"))
+    if (puts("World simulation"))
         return ERROR;
-    if (my_putstr("USAGE\n"))
+    if (puts("USAGE"))
         return ERROR;
-    if (my_putstr("     ./world (no options)\n"))
+    if (puts("     ./world (no options)"))
         return ERROR;
     return SUCCESS;
 }
 
 static int display_error(void)
 {
-    if (my_putstr("./my_world: no arguments are required\n"))
+    if (puts("./my_world: no arguments are required"))
         return ERROR;
-    if (my_putstr("retry with -h\n"))
+    if (puts("retry with -h"))
         return ERROR;
     return ERROR;
 }
 
 int main(int argc, char *argv[])
 {
-    if (argc == 2 && my_strcmp(argv[1], "-h") == 0)
+    if (argc == 2 && strcmp(argv[1], "-h") == 0)
         return display_usage();
     if (argc != 1) {
         return display_error();

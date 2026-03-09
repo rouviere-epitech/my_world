@@ -2,17 +2,24 @@
 ** EPITECH PROJECT, 2026
 ** world_render.c
 ** File description:
-** Render the world, including the grid and tiles
+** Render the world
 */
+#include <stdlib.h>
 #include "game/game.h"
-#include "world/tile.h"
+#include "utils.h"
+#include "world/chunk.h"
 #include "world/world.h"
 
 void world_render(game_t *game, world_t *world)
 {
-    for (int y = 0; y < world->size_y; y++) {
-        for (int x = 0; x < world->size_x; x++) {
-            tile_render(game, world->tiles[tile_pos(world, x, y)]);
-        }
+    chunk_t **chunks = malloc(sizeof(chunk_t *) * world->chunks->count);
+
+    for (int i = 0; i < world->chunks->count; i++) {
+        chunks[i] = world->chunks->data[i];
     }
+    chunks_quicksort(chunks, 0, world->chunks->count - 1);
+    for (int i = 0; i < world->chunks->count; i++) {
+        chunk_render(game, chunks[i]);
+    }
+    free(chunks);
 }

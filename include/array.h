@@ -24,6 +24,7 @@ array_t *array_create(array_element_destroy_t destroy_element);
 int array_insert(array_t *array, int index, void *element);
 int array_push(array_t *array, void *element);
 int array_remove(array_t *array, int index);
+int array_remove_element(array_t *array, void *element);
 void array_destroy(array_t *array, int destroy_elements);
 
 #endif // ARRAY_H
