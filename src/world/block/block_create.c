@@ -23,29 +23,41 @@ static void create_corners(block_t *block)
     }
 }
 
+static void init_face_states(block_face_t *face, sfTexture *texture)
+{
+    face->states.texture = texture;
+    face->states.blendMode = sfBlendAlpha;
+    face->states.transform = sfTransform_Identity;
+    face->states.shader = NULL;
+}
+
+static void append_face_vertices(block_face_t *face,
+    const sfVector2u *texture_size)
+{
+    sfVertex vertex;
+
+    vertex.position.x = 0;
+    vertex.position.y = 0;
+    vertex.color = sfWhite;
+    sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
+    for (int i = 0; i < 4; i++) {
+        vertex.texCoords.x = (i == 1 || i == 2) ? 0 : texture_size->x;
+        vertex.texCoords.y = (i == 2 || i == 3) ? 0 : texture_size->y;
+        sfVertexArray_append(face->vertices, vertex);
+    }
+}
+
 static int create_face_vertices(block_t *block, face_type_t face_type)
 {
     block_face_t *face = &block->faces[face_type];
     sfTexture *texture = item_get_face_texture(block->item, face_type);
     sfVector2u texture_size = sfTexture_getSize(texture);
-    sfVertex vertex;
 
-    face->states.texture = texture;
-    face->states.blendMode = sfBlendAlpha;
-    face->states.transform = sfTransform_Identity;
-    face->states.shader = NULL;
-    vertex.position.x = 0;
-    vertex.position.y = 0;
-    vertex.color = sfWhite;
+    init_face_states(face, texture);
     face->vertices = sfVertexArray_create();
     if (!face->vertices)
         return ERROR;
-    sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
-    for (int i = 0; i < 4; i++) {
-        vertex.texCoords.x = (i == 1 || i == 2) ? 0 : texture_size.x;
-        vertex.texCoords.y = (i == 2 || i == 3) ? 0 : texture_size.y;
-        sfVertexArray_append(face->vertices, vertex);
-    }
+    append_face_vertices(face, &texture_size);
     return SUCCESS;
 }
 

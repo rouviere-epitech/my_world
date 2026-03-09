@@ -46,31 +46,43 @@ static int world_destroy_block(game_t *game)
     return SUCCESS;
 }
 
-static int world_place_block(game_t *game)
+static chunk_t *get_or_create_chunk(game_t *game, vector3i_t *pos)
 {
-    world_t *world = &game->world;
-    chunk_t *chunk = NULL;
-    vector3i_t target_pos = {0, 0, 0};
-    int slot_index = game->toolbar.selected;
-    item_t *item = game->toolbar.slots[slot_index];
-    block_t *block;
+    chunk_t *chunk = world_get_chunk_at(&game->world, pos);
 
-    if (!world->target_block || !item || !item->is_block)
-        return SUCCESS;
-    block_get_neighbor_pos(world->target_block, world->target_face->type,
-        &target_pos);
-    chunk = world_get_chunk_at(world, &target_pos);
-    if (!chunk) {
-        chunk = create_chunk_for_block(game, &target_pos);
-        if (!chunk)
-            return SUCCESS;
-    }
-    block = block_create(world, &target_pos, item);
+    if (!chunk)
+        chunk = create_chunk_for_block(game, pos);
+    return chunk;
+}
+
+static int add_block_to_chunk(world_t *world, chunk_t *chunk,
+    vector3i_t *pos, item_t *item)
+{
+    block_t *block = block_create(world, pos, item);
+
     if (!block || array_push(chunk->blocks, block) == ERROR) {
         block_destroy(block);
         return SUCCESS;
     }
     return SUCCESS;
+}
+
+static int world_place_block(game_t *game)
+{
+    world_t *world = &game->world;
+    vector3i_t target_pos = {0, 0, 0};
+    int slot_index = game->toolbar.selected;
+    item_t *item = game->toolbar.slots[slot_index];
+    chunk_t *chunk = NULL;
+
+    if (!world->target_block || !item || !item->is_block)
+        return SUCCESS;
+    block_get_neighbor_pos(world->target_block, world->target_face->type,
+        &target_pos);
+    chunk = get_or_create_chunk(game, &target_pos);
+    if (!chunk)
+        return SUCCESS;
+    return add_block_to_chunk(world, chunk, &target_pos, item);
 }
 
 static int world_interact_block(game_t *game, sfEvent *event)

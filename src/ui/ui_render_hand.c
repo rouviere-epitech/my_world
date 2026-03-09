@@ -8,9 +8,8 @@
 #include "ui/ui.h"
 #include "game/game.h"
 
-void ui_render_hand(game_t *game, ui_image_t *hand)
+static void render_hand_content(game_t *game, item_t *item)
 {
-    item_t *item = game->toolbar.slots[game->toolbar.selected];
     sfVector2u window_size = sfRenderWindow_getSize(game->renderer.window);
     sfVector2f size = {120, 120};
     sfVector2f item_size = {500, 500};
@@ -23,14 +22,21 @@ void ui_render_hand(game_t *game, ui_image_t *hand)
         (float)window_size.y - item_size.y + 200
     };
 
-    if (!item) {
-        ui_render_image(game, hand);
-        return;
-    }
     if (item->is_block)
         toolbar_render_block_item(game->renderer.window, item, &item_pos,
             &item_size);
     else
         toolbar_render_item(game->renderer.window,
             item->resource.item_texture, &pos, &size);
+}
+
+void ui_render_hand(game_t *game, ui_image_t *hand)
+{
+    item_t *item = game->toolbar.slots[game->toolbar.selected];
+
+    if (!item) {
+        ui_render_image(game, hand);
+        return;
+    }
+    render_hand_content(game, item);
 }

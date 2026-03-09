@@ -15,9 +15,10 @@
 static void append_thick_line(sfVertexArray *va,
     const sfVector2f *start,
     const sfVector2f *end,
-    float thickness,
-    sfUint8 alpha)
+    bool is_target)
 {
+    float thickness = is_target ? 2.0f : 1.0f;
+    sfUint8 alpha = is_target ? 255 : 25;
     sfVector2f perp = {-(end->y - start->y), end->x - start->x};
     float len = sqrt(perp.x * perp.x + perp.y * perp.y);
     sfVertex quad[4];
@@ -42,8 +43,6 @@ block_render_face_border(game_t *game, block_face_t *face, bool is_target)
     sfVertexArray *va = sfVertexArray_create();
     sfVertex *v0;
     sfVertex *v1;
-    sfUint8 alpha = is_target ? 255 : 25;
-    float thickness = is_target ? 2.0f : 1.0f;
     sfRenderStates states = sfRenderStates_default();
 
     states.blendMode = sfBlendAlpha;
@@ -51,7 +50,7 @@ block_render_face_border(game_t *game, block_face_t *face, bool is_target)
     for (int i = 0; i < 4; i++) {
         v0 = sfVertexArray_getVertex(face->vertices, i);
         v1 = sfVertexArray_getVertex(face->vertices, (i + 1) % 4);
-        append_thick_line(va, &v0->position, &v1->position, thickness, alpha);
+        append_thick_line(va, &v0->position, &v1->position, is_target);
     }
     sfRenderWindow_drawVertexArray(game->renderer.window, va, &states);
     sfVertexArray_destroy(va);
