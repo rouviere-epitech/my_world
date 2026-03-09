@@ -30,7 +30,7 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
         world_render(game, &game->world);
         ui_render_toolbar(game);
         ui_render(game, place_button);
-        ui_render_image(game, hand);
+        ui_render_hand(game, hand);
         sfRenderWindow_display(window);
     }
 }

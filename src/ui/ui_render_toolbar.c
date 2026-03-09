@@ -70,7 +70,7 @@ static void build_right_face(const iso_metrics_t *m, sfVector2f right[4])
     right[3] = (sfVector2f){m->cx, m->icon_top + 2 * m->th + m->sh};
 }
 
-static void toolbar_render_block_item(sfRenderWindow *window, item_t *item,
+void toolbar_render_block_item(sfRenderWindow *window, item_t *item,
     const sfVector2f *pos, const sfVector2f *size)
 {
     block_texture_t *bt = &item->resource.block_texture;
@@ -89,7 +89,7 @@ static void toolbar_render_block_item(sfRenderWindow *window, item_t *item,
     draw_iso_top_face(window, top, bt->top);
 }
 
-static void toolbar_render_item(sfRenderWindow *window, sfTexture *texture,
+void toolbar_render_item(sfRenderWindow *window, sfTexture *texture,
     const sfVector2f *pos, const sfVector2f *size)
 {
     sfSprite *sprite = sfSprite_create();

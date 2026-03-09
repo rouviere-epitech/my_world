@@ -48,7 +48,10 @@ ui_image_t *ui_image_create(const char *path, const sfVector2f *pos,
 
 void ui_image_destroy(ui_image_t *image);
 void ui_render_toolbar(game_t *game);
-
 void ui_move_toolbar(game_t *game);
-
+void toolbar_render_block_item(sfRenderWindow *window, item_t *item,
+    const sfVector2f *pos, const sfVector2f *size);
+void toolbar_render_item(sfRenderWindow *window, sfTexture *texture,
+    const sfVector2f *pos, const sfVector2f *size);
+void ui_render_hand(game_t *game, ui_image_t *hand);
 #endif // UI_H
