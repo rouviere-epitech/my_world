@@ -17,9 +17,12 @@ static void init_default_toolbar(game_t *game)
 {
     for (int i = 0; i < 9; i++)
         game->toolbar.slots[i] = NULL;
-    game->toolbar.selected = 2;
+    game->toolbar.selected = 5;
     game->toolbar.slots[0] = registry_get_item(game->registry, "stone");
     game->toolbar.slots[1] = registry_get_item(game->registry, "grass");
+    game->toolbar.slots[2] = registry_get_item(game->registry, "leaf");
+    game->toolbar.slots[3] = registry_get_item(game->registry, "planks");
+    game->toolbar.slots[4] = registry_get_item(game->registry, "wood");
 }
 
 static int game_create_init(game_t *game, int size)

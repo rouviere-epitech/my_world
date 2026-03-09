@@ -27,6 +27,7 @@ typedef union item_resource_u {
 typedef struct item_s {
     char *name;
     bool is_block;
+    bool is_transparent;
     item_resource_t resource;
 } item_t;
 
