@@ -11,6 +11,7 @@
 #include "main.h"
 #include "renderer/renderer.h"
 #include "world/world.h"
+#include "ui/ui.h"
 
 static int game_create_init(game_t *game, int size)
 {
@@ -19,8 +20,12 @@ static int game_create_init(game_t *game, int size)
     if (!game->event_handlers)
         return ERROR;
     game->registry = registry_create();
-    if (!game->registry || registry_register_all(game->registry) == ERROR)
+    if (!game->registry)
         return ERROR;
+    for (int i = 0; i < 9; i++)
+        game->toolbar.slots[i] = NULL;
+    game->toolbar.selected = 0;
+    game->toolbar.slots[0] = registry_get_item(game->registry, "stone");
     if (world_init(game, size) == ERROR)
         return ERROR;
     camera_init(game, &game->camera);

@@ -9,10 +9,9 @@
     #define UI_H
 
     #include <SFML/Graphics.h>
-    #include "utils.h"
-    #include "world/block.h"
-    #include "camera/camera.h"
-    #include "game/game.h"
+    #include "registry/item.h"
+
+typedef struct game_s game_t;
 
 typedef struct ui_element_s {
     sfVector2f pos;
@@ -28,6 +27,19 @@ typedef struct ui_image_s {
     sfVector2f scale;
 } ui_image_t;
 
+typedef struct toolbar_s {
+    item_t *slots[9];
+    int selected;
+} toolbar_t;
+
+typedef struct iso_metrics_s {
+    float cx;
+    float icon_top;
+    float sw;
+    float th;
+    float sh;
+} iso_metrics_t;
+
 ui_element_t *ui_create_place_button(void);
 void ui_render(game_t *game, ui_element_t *element);
 void ui_render_image(game_t *game, ui_image_t *image);
@@ -35,5 +47,7 @@ ui_image_t *ui_image_create(const char *path, const sfVector2f *pos,
     const sfVector2f *scale);
 
 void ui_image_destroy(ui_image_t *image);
+void ui_render_toolbar(game_t *game);
+
 
 #endif // UI_H

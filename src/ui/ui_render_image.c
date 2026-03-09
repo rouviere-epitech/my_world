@@ -6,6 +6,7 @@
 */
 
 #include "ui/ui.h"
+#include "game/game.h"
 
 void ui_render_image(game_t *game, ui_image_t *image)
 {

@@ -6,6 +6,7 @@
 */
 
 #include "ui/ui.h"
+#include "game/game.h"
 
 static void ui_setup_button(ui_element_t *element,
     sfRectangleShape *button_shape, sfText *button_text, sfFont *font)
