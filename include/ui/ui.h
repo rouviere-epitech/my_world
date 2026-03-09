@@ -49,5 +49,6 @@ ui_image_t *ui_image_create(const char *path, const sfVector2f *pos,
 void ui_image_destroy(ui_image_t *image);
 void ui_render_toolbar(game_t *game);
 
+void ui_move_toolbar(game_t *game);
 
 #endif // UI_H

@@ -32,6 +32,7 @@ static int game_create_init(game_t *game, int size)
     if (renderer_init(&game->renderer, &game->camera) == ERROR)
         return ERROR;
     game_register_window_close(game);
+    ui_move_toolbar(game);
     game->clock = sfClock_create();
     if (!game->clock)
         return ERROR;
