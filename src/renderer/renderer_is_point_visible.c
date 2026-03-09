@@ -18,15 +18,16 @@ bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
     sfVector3f rotated;
     float px = 0.0f;
     float pz = 0.0f;
+    float margin = 0.1f;
 
     relative.x = point->x - camera->pos.x;
     relative.y = point->y - camera->pos.y;
     relative.z = point->z - camera->pos.z;
     rotate_yaw_pitch(&relative, &camera->angle, &rotated);
-    if (rotated.y <= 0.0f)
+    if (rotated.y <= -margin)
         return false;
     px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;
     pz = -(rotated.z / rotated.y) * zoom + camera->pos_screen.y;
-    return (px >= 0 && px <= camera->pos_screen.x * 2 && pz >= 0 &&
-        pz <= camera->pos_screen.y * 2);
+    return (px >= -margin && px <= camera->pos_screen.x * 2 + margin &&
+            pz >= -margin && pz <= camera->pos_screen.y * 2 + margin);
 }

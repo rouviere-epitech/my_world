@@ -26,10 +26,14 @@ void renderer_project_point(renderer_t *renderer, const sfVector3f *point,
     sfVector3f relative;
     sfVector3f rotated;
     float zoom = renderer->camera->zoom;
+    const float NEAR_CLIP = 0.1f;
 
     relative.x = point->x - renderer->camera->pos.x;
     relative.y = point->y - renderer->camera->pos.y;
     relative.z = point->z - renderer->camera->pos.z;
     rotate_yaw_pitch(&relative, &renderer->camera->angle, &rotated);
+    if (rotated.y < NEAR_CLIP) {
+        rotated.y = NEAR_CLIP;
+    }
     perspective_project(&rotated, zoom, &renderer->camera->pos_screen, out);
 }

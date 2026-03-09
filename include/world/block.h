@@ -45,7 +45,6 @@ typedef struct block_corner_s {
     vector3i_t pos;
     sfVector2f projected_pos;
     bool visible;
-    bool behind_camera;
 } block_corner_t;
 
 typedef struct block_face_s {

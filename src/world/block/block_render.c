@@ -62,6 +62,8 @@ int block_render(game_t *game, block_t *block)
     sfRenderWindow *window = game->renderer.window;
     bool is_target = game->world.target_block == block;
 
+    if (!block->has_visible_faces)
+        return SUCCESS;
     for (int i = 0; i < 6; i++) {
         face = &block->faces[i];
         if (!face->vertices || face->occluded || !face->visible ||

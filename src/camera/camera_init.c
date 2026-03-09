@@ -24,7 +24,7 @@ void camera_default_view(game_t *game, camera_t *camera)
     camera->updated_this_frame = true;
     camera->speed = 7.0f;
     camera->world = &game->world;
-    camera->hitbox_size = (sfVector3f){0.5f, 0.5f, 1.8f};
+    camera->hitbox_size = (sfVector3f){0.6f, 0.6f, 1.8f};
     camera->velocity = (sfVector3f){0.0f, 0.0f, 0.0f};
     camera->on_ground = false;
     camera->jump_velocity = 10.0f;

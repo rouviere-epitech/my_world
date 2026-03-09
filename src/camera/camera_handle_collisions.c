@@ -16,24 +16,32 @@ get_hitbox_points(camera_t *camera, sfVector3f pos, sfVector3f points[10])
     float half_depth = camera->hitbox_size.y / 2.0f;
     float height = camera->hitbox_size.z;
 
-    points[0] =
-        (sfVector3f){pos.x - half_width, pos.y - half_depth, pos.z - height};
-    points[1] =
-        (sfVector3f){pos.x + half_width, pos.y - half_depth, pos.z - height};
-    points[2] =
-        (sfVector3f){pos.x - half_width, pos.y + half_depth, pos.z - height};
-    points[3] =
-        (sfVector3f){pos.x + half_width, pos.y + half_depth, pos.z - height};
-    points[4] = (sfVector3f){pos.x - half_width, pos.y - half_depth, pos.z};
-    points[5] = (sfVector3f){pos.x + half_width, pos.y - half_depth, pos.z};
-    points[6] = (sfVector3f){pos.x - half_width, pos.y + half_depth, pos.z};
-    points[7] = (sfVector3f){pos.x + half_width, pos.y + half_depth, pos.z};
+    points[0] = (sfVector3f){pos.x - half_width,
+        pos.y - half_depth,
+        pos.z - height + 0.1f};
+    points[1] = (sfVector3f){pos.x + half_width,
+        pos.y - half_depth,
+        pos.z - height + 0.1f};
+    points[2] = (sfVector3f){pos.x - half_width,
+        pos.y + half_depth,
+        pos.z - height + 0.1f};
+    points[3] = (sfVector3f){pos.x + half_width,
+        pos.y + half_depth,
+        pos.z - height + 0.1f};
+    points[4] =
+        (sfVector3f){pos.x - half_width, pos.y - half_depth, pos.z + 0.1f};
+    points[5] =
+        (sfVector3f){pos.x + half_width, pos.y - half_depth, pos.z + 0.1f};
+    points[6] =
+        (sfVector3f){pos.x - half_width, pos.y + half_depth, pos.z + 0.1f};
+    points[7] =
+        (sfVector3f){pos.x + half_width, pos.y + half_depth, pos.z + 0.1f};
     points[8] = (sfVector3f){pos.x - half_width,
         pos.y - half_depth,
-        pos.z - height / 2};
+        pos.z - height / 2 + 0.1f};
     points[9] = (sfVector3f){pos.x + half_width,
         pos.y + half_depth,
-        pos.z - height / 2};
+        pos.z - height / 2 + 0.1f};
 }
 
 static bool check_collision(camera_t *camera, sfVector3f pos)
