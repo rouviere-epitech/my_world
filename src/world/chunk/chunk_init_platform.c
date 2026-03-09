@@ -30,17 +30,29 @@ static int create_base_block_line(world_t *world,
     return SUCCESS;
 }
 
-static int create_pattern(vector3i_t *block_pos, game_t *game,
+static int create_pattern_other(vector3i_t *block_pos, game_t *game,
     chunk_t *chunk, int x)
 {
     item_t *grass = registry_get_item(game->registry, "grass");
-    item_t *stone = registry_get_item(game->registry, "stone");
     item_t *bedrock = registry_get_item(game->registry, "bedrock");
 
-    if (!grass || !stone || !bedrock)
+    if (!grass || !bedrock)
         return ERROR;
     *block_pos = (vector3i_t){x, 0, 4};
     if (create_base_block_line(&game->world, chunk, grass, block_pos))
+        return ERROR;
+    *block_pos = (vector3i_t){x, 0, 0};
+    if (create_base_block_line(&game->world, chunk, bedrock, block_pos))
+        return ERROR;
+    return SUCCESS;
+}
+
+static int create_pattern_stone(vector3i_t *block_pos, game_t *game,
+    chunk_t *chunk, int x)
+{
+    item_t *stone = registry_get_item(game->registry, "stone");
+
+    if (!stone)
         return ERROR;
     *block_pos = (vector3i_t){x, 0, 3};
     if (create_base_block_line(&game->world, chunk, stone, block_pos))
@@ -51,9 +63,6 @@ static int create_pattern(vector3i_t *block_pos, game_t *game,
     *block_pos = (vector3i_t){x, 0, 1};
     if (create_base_block_line(&game->world, chunk, stone, block_pos))
         return ERROR;
-    *block_pos = (vector3i_t){x, 0, 0};
-    if (create_base_block_line(&game->world, chunk, bedrock, block_pos))
-        return ERROR;
     return SUCCESS;
 }
 
@@ -62,7 +71,9 @@ int chunk_init_platform(game_t *game, chunk_t *chunk)
     vector3i_t block_pos = {0, 0, 0};
 
     for (int x = 0; x < CHUNK_SIZE; x++) {
-        if (create_pattern(&block_pos, game, chunk, x))
+        if (create_pattern_stone(&block_pos, game, chunk, x))
+            return ERROR;
+        if (create_pattern_other(&block_pos, game, chunk, x))
             return ERROR;
     }
     return SUCCESS;

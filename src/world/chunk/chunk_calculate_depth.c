@@ -12,5 +12,6 @@ float chunk_calculate_depth(chunk_t *chunk, camera_t *camera)
 {
     float dx = (chunk->pos.x + CHUNK_SIZE / 2.0f) - camera->pos.x;
     float dy = (chunk->pos.y + CHUNK_SIZE / 2.0f) - camera->pos.y;
+
     return dx * dx + dy * dy;
 }
