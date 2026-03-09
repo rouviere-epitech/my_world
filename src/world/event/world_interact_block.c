@@ -13,6 +13,7 @@
 #include "world/chunk.h"
 #include "world/contracts.h"
 #include "world/world.h"
+#include "string.h"
 
 static chunk_t *create_chunk_for_block(game_t *game, vector3i_t *pos)
 {
@@ -36,7 +37,7 @@ static int world_destroy_block(game_t *game)
     chunk_t *chunk = NULL;
     block_t *block = world->target_block;
 
-    if (!block)
+    if (!block || strcmp(block->item->name, "bedrock") == 0)
         return SUCCESS;
     chunk = world_get_chunk_at(world, &block->pos);
     if (!chunk)

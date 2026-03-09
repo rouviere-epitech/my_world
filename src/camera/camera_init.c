@@ -16,7 +16,7 @@ void camera_default_view(game_t *game, camera_t *camera)
     camera->pos_screen.y = WINDOW_HEIGHT / 2;
     camera->pos.x = 8;
     camera->pos.y = 8;
-    camera->pos.z = 6;
+    camera->pos.z = 7;
     camera->angle.x = 0;
     camera->angle.y = 0;
     camera->angle.z = 0;
