@@ -8,12 +8,12 @@
 #include "camera/camera.h"
 #include "main.h"
 
-int camera_move_left(camera_t *camera, float delta_time)
+int camera_move_left(camera_t *camera)
 {
-    if (!sfKeyboard_isKeyPressed(sfKeyQ))
-        return SUCCESS;
-    camera->pos.x -= cosf(camera->angle.y) * camera->speed * delta_time;
-    camera->pos.y -= sinf(camera->angle.y) * camera->speed * delta_time;
-    camera->updated_this_frame = true;
+    if (sfKeyboard_isKeyPressed(sfKeyQ)) {
+        camera->velocity.x -= cosf(camera->angle.y) * camera->speed;
+        camera->velocity.y -= sinf(camera->angle.y) * camera->speed;
+        camera->updated_this_frame = true;
+    }
     return SUCCESS;
 }

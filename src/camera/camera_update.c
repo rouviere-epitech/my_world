@@ -11,14 +11,15 @@
 #include "game/game.h"
 #include "renderer/renderer.h"
 
-static void camera_handle_moves(camera_t *camera, float delta_time)
+static void camera_handle_input(camera_t *camera)
 {
-    camera_move_back(camera, delta_time);
-    camera_move_front(camera, delta_time);
-    camera_move_left(camera, delta_time);
-    camera_move_right(camera, delta_time);
-    camera_move_up(camera, delta_time);
-    camera_move_down(camera, delta_time);
+    camera->velocity.x = 0.0f;
+    camera->velocity.y = 0.0f;
+    camera_move_back(camera);
+    camera_move_front(camera);
+    camera_move_left(camera);
+    camera_move_right(camera);
+    camera_jump(camera);
 }
 
 static void normalize_angle(float *angle)
@@ -50,5 +51,7 @@ void camera_update(game_t *game)
         sfMouse_setPositionRenderWindow(camera->pos_screen, window);
         camera->updated_this_frame = true;
     }
-    camera_handle_moves(camera, game->delta_time);
+    camera_handle_input(camera);
+    camera_apply_physics(camera, game->delta_time);
+    camera->updated_this_frame = true;
 }
