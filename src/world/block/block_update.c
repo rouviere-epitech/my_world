@@ -89,4 +89,5 @@ void block_update(game_t *game, block_t *block)
         face = &block->faces[i];
         update_faces(game, block, face);
     }
+    block->camera_depth = block_calculate_depth(block, game->renderer.camera);
 }

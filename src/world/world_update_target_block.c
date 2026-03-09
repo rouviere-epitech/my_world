@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2026
-** world_get_camera_block.c
+** world_update_target_block.c
 ** File description:
-** Function to get the block the camera is looking at
+** Function to update the target block the camera is looking at
 */
 #include <SFML/System/Vector3.h>
 #include <math.h>
@@ -46,10 +46,36 @@ world_get_block_from_ray(game_t *game, sfVector3f *origin, sfVector3f *forward)
     return block;
 }
 
-block_t *world_get_camera_block(game_t *game)
+static face_type_t
+get_face_from_ray(sfVector3f *origin, sfVector3f *forward, vector3i_t *block)
+{
+    float tx0 = (block->x - origin->x) / forward->x;
+    float tx1 = (block->x + 1 - origin->x) / forward->x;
+    float ty0 = (block->y - origin->y) / forward->y;
+    float ty1 = (block->y + 1 - origin->y) / forward->y;
+    float tz0 = (block->z - origin->z) / forward->z;
+    float tz1 = (block->z + 1 - origin->z) / forward->z;
+    float tmin =
+        fmaxf(fmaxf(fminf(tx0, tx1), fminf(ty0, ty1)), fminf(tz0, tz1));
+
+    if (tmin == fminf(tx0, tx1))
+        return forward->x > 0 ? FACE_LEFT : FACE_RIGHT;
+    if (tmin == fminf(ty0, ty1))
+        return forward->y > 0 ? FACE_FRONT : FACE_BACK;
+    return forward->z > 0 ? FACE_BOTTOM : FACE_TOP;
+}
+
+void world_update_target_block(game_t *game)
 {
     camera_t *cam = game->renderer.camera;
     sfVector3f forward = camera_get_forward(cam);
+    block_t *block = NULL;
+    int face_index = 0;
 
-    return world_get_block_from_ray(game, &cam->pos, &forward);
+    block = world_get_block_from_ray(game, &cam->pos, &forward);
+    game->world.target_block = block;
+    if (block) {
+        face_index = get_face_from_ray(&cam->pos, &forward, &block->pos);
+        game->world.target_face = &block->faces[face_index];
+    }
 }

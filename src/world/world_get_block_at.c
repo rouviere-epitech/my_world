@@ -9,20 +9,6 @@
 #include "world/contracts.h"
 #include "world/world.h"
 
-static chunk_t *world_get_chunk_at(world_t *world, vector3i_t *pos)
-{
-    int chunk_x = pos->x - (pos->x % CHUNK_SIZE);
-    int chunk_y = pos->y - (pos->y % CHUNK_SIZE);
-    chunk_t *chunk = NULL;
-
-    for (int i = 0; i < world->chunks->count; i++) {
-        chunk = world->chunks->data[i];
-        if (chunk->pos.x == chunk_x && chunk->pos.y == chunk_y)
-            return chunk;
-    }
-    return NULL;
-}
-
 block_t *world_get_block_at(world_t *world, vector3i_t *pos)
 {
     chunk_t *chunk = world_get_chunk_at(world, pos);

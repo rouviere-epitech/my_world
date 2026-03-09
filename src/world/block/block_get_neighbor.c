@@ -43,7 +43,7 @@ static void block_apply_vertical_offset(vector3i_t *neighbor_pos,
     }
 }
 
-static vector3i_t block_get_neighbor_pos(block_t *block, face_type_t face)
+vector3i_t block_get_neighbor_pos(block_t *block, face_type_t face)
 {
     vector3i_t neighbor_pos = block->pos;
 

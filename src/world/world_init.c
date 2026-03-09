@@ -30,5 +30,6 @@ int world_init(game_t *game, int size)
         return ERROR;
     }
     chunk_init_platform(game, chunk);
+    world_register_place_block(game);
     return SUCCESS;
 }
