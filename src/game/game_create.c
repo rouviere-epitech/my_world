@@ -10,8 +10,17 @@
 #include "game/game.h"
 #include "main.h"
 #include "renderer/renderer.h"
-#include "world/world.h"
 #include "ui/ui.h"
+#include "world/world.h"
+
+static void init_default_toolbar(game_t *game)
+{
+    for (int i = 0; i < 9; i++)
+        game->toolbar.slots[i] = NULL;
+    game->toolbar.selected = 2;
+    game->toolbar.slots[0] = registry_get_item(game->registry, "stone");
+    game->toolbar.slots[1] = registry_get_item(game->registry, "grass");
+}
 
 static int game_create_init(game_t *game, int size)
 {
@@ -22,11 +31,7 @@ static int game_create_init(game_t *game, int size)
     game->registry = registry_create();
     if (!game->registry)
         return ERROR;
-    for (int i = 0; i < 9; i++)
-        game->toolbar.slots[i] = NULL;
-    game->toolbar.selected = 0;
-    game->toolbar.slots[0] = registry_get_item(game->registry, "stone");
-    game->toolbar.slots[1] = registry_get_item(game->registry, "dirt");
+    init_default_toolbar(game);
     if (world_init(game, size) == ERROR)
         return ERROR;
     camera_init(game, &game->camera);

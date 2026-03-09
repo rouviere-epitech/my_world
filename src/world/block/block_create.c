@@ -42,8 +42,8 @@ static int create_face_vertices(block_t *block, face_type_t face_type)
         return ERROR;
     sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
     for (int i = 0; i < 4; i++) {
-        vertex.texCoords.x = (i == 0 || i == 3) ? 0 : texture_size.x;
-        vertex.texCoords.y = (i == 0 || i == 1) ? 0 : texture_size.y;
+        vertex.texCoords.x = (i == 1 || i == 2) ? 0 : texture_size.x;
+        vertex.texCoords.y = (i == 2 || i == 3) ? 0 : texture_size.y;
         sfVertexArray_append(face->vertices, vertex);
     }
     return SUCCESS;

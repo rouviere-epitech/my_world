@@ -7,21 +7,10 @@
 #include "array.h"
 #include "game/game.h"
 #include "main.h"
+#include "registry/registry.h"
 #include "world/block.h"
 #include "world/chunk.h"
 #include "world/contracts.h"
-
-static item_t *get_block_item(game_t *game)
-{
-    item_t *block_item = NULL;
-
-    for (int i = 0; i < game->registry->items->count; i++) {
-        block_item = game->registry->items->data[i];
-        if (block_item->is_block)
-            return block_item;
-    }
-    return NULL;
-}
 
 static int create_base_block_line(world_t *world,
     chunk_t *chunk,
@@ -44,7 +33,7 @@ static int create_base_block_line(world_t *world,
 
 int chunk_init_platform(game_t *game, chunk_t *chunk)
 {
-    item_t *block_item = get_block_item(game);
+    item_t *block_item = registry_get_item(game->registry, "grass");
 
     if (!block_item)
         return ERROR;

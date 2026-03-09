@@ -27,6 +27,6 @@ void world_clean(world_t *world);
 chunk_t *world_get_chunk_at(world_t *world, vector3i_t *pos);
 block_t *world_get_block_at(world_t *world, vector3i_t *pos);
 void world_update_target_block(game_t *game);
-void world_register_place_block(game_t *game);
+void world_register_interact_block(game_t *game);
 
 #endif /* WORLD_H */
