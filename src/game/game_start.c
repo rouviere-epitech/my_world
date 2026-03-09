@@ -37,8 +37,8 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
 int game_start(void)
 {
     game_t *game = game_create(10);
-    sfVector2f hand_pos = {1920, 1080};
-    sfVector2f hand_scale = {0.8, 0.8};
+    sfVector2f hand_pos = {1920, 1180};
+    sfVector2f hand_scale = {1.2, 1.2};
     ui_image_t *hand = ui_image_create("assets/hand.png",
         &hand_pos, &hand_scale);
 

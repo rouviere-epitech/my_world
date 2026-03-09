@@ -20,8 +20,8 @@ void ui_render_image(game_t *game, ui_image_t *image)
     sfSprite_setTexture(image->sprite, image->texture, sfTrue);
     window_size = sfRenderWindow_getSize(window);
     image_bounds = sfSprite_getGlobalBounds(image->sprite);
-    image_pos.x = (float)window_size.x - image_bounds.width;
-    image_pos.y = (float)window_size.y - image_bounds.height;
+    image_pos.x = (float)window_size.x - image_bounds.width - 100;
+    image_pos.y = (float)window_size.y - image_bounds.height + 200;
     sfSprite_setPosition(image->sprite, image_pos);
     sfRenderWindow_drawSprite(window, image->sprite, NULL);
 }
