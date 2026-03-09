@@ -23,5 +23,6 @@ void world_update(game_t *game, world_t *world);
 void world_render(game_t *game, world_t *world);
 void world_clean(world_t *world);
 block_t *world_get_block_at(world_t *world, vector3i_t *pos);
+block_t *world_get_camera_block(game_t *game);
 
 #endif /* WORLD_H */

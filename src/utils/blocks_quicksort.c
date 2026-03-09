@@ -4,11 +4,7 @@
 ** File description:
 ** blocks_quicksort
 */
-
-#include "world/world.h"
-#include "main.h"
 #include "world/block.h"
-#include "array.h"
 
 static int partition(block_t **blocks, int low, int high)
 {
