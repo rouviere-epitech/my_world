@@ -13,8 +13,11 @@
 
 void chunk_render(game_t *game, chunk_t *chunk)
 {
-    block_t **blocks = malloc(sizeof(block_t *) * chunk->blocks->count);
+    block_t **blocks = NULL;
 
+    if (chunk->camera_depth > CHUNK_SIZE * 2)
+        return;
+    blocks = malloc(sizeof(block_t *) * chunk->blocks->count);
     for (int i = 0; i < chunk->blocks->count; i++) {
         blocks[i] = chunk->blocks->data[i];
     }

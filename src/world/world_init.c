@@ -13,8 +13,6 @@
 int world_init(game_t *game, int size)
 {
     world_t *world = &game->world;
-    sfVector2i chunk_pos = {0, 0};
-    chunk_t *chunk = NULL;
 
     world->size_x = size;
     world->size_y = size;
@@ -24,12 +22,6 @@ int world_init(game_t *game, int size)
         world_clean(world);
         return ERROR;
     }
-    chunk = chunk_create(&chunk_pos);
-    if (!chunk || array_push(world->chunks, chunk) == ERROR) {
-        world_clean(world);
-        return ERROR;
-    }
-    chunk_init_platform(game, chunk);
     world_register_interact_block(game);
     return SUCCESS;
 }

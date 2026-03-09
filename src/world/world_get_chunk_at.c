@@ -12,8 +12,8 @@
 
 chunk_t *world_get_chunk_at(world_t *world, vector3i_t *pos)
 {
-    int chunk_x = (int)floor((double)pos->x / CHUNK_SIZE) * CHUNK_SIZE;
-    int chunk_y = (int)floor((double)pos->y / CHUNK_SIZE) * CHUNK_SIZE;
+    int chunk_x = floor((float)pos->x / CHUNK_SIZE);
+    int chunk_y = floor((float)pos->y / CHUNK_SIZE);
     chunk_t *chunk = NULL;
 
     for (int i = 0; i < world->chunks->count; i++) {

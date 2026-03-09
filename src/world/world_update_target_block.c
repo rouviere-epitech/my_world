@@ -8,20 +8,11 @@
 #include <math.h>
 #include "camera/camera.h"
 #include "game/game.h"
+#include "utils.h"
 #include "vector3i.h"
 #include "world/block.h"
 #include "world/contracts.h"
 #include "world/world.h"
-
-static vector3i_t get_block_pos_from_vector(sfVector3f *vector)
-{
-    vector3i_t block_pos;
-
-    block_pos.x = (int)floorf(vector->x);
-    block_pos.y = (int)floorf(vector->y);
-    block_pos.z = (int)floorf(vector->z);
-    return block_pos;
-}
 
 static void handle_next_ray_step(vector3i_t *voxel,
     sfVector3f *tMax,
