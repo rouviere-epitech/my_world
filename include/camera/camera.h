@@ -7,10 +7,10 @@
 
 #ifndef CAMERA_H
     #define CAMERA_H
-    #include "game/contracts.h"
-    #include "world/contracts.h"
     #include <SFML/Graphics.h>
     #include <stdbool.h>
+    #include "game/contracts.h"
+    #include "world/contracts.h"
     #define GRAVITY -35.0f
     #define TERMINAL_VELOCITY -50.0f
 
@@ -44,7 +44,6 @@ int camera_move_left(camera_t *camera);
 int camera_move_right(camera_t *camera);
 
 int camera_apply_physics(camera_t *camera, float delta_time);
-void camera_handle_collisions(camera_t *camera,
-    sfVector3f *new_pos, float delta_time);
+void camera_handle_collisions(camera_t *camera, sfVector3f *new_pos);
 
 #endif /* CAMERA_H */

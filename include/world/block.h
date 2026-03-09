@@ -77,6 +77,7 @@ void block_get_neighbor_pos(block_t *block, face_type_t face,
 block_t *block_get_neighbor(block_t *block, face_type_t face);
 float block_calculate_depth(block_t *block, camera_t *camera);
 
+int block_face_init(block_t *block, int i);
 void block_face_update(game_t *game, block_t *block, block_face_t *face);
 face_type_t block_face_get_opposite(face_type_t type);
 void block_face_render_border(game_t *game,

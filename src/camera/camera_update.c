@@ -30,10 +30,9 @@ static void normalize_angle(float *angle)
         *angle += 2.f * M_PI;
 }
 
-void camera_update(game_t *game)
+static void camera_handle_mouse(game_t *game, camera_t *camera)
 {
     sfRenderWindow *window = game->renderer.window;
-    camera_t *camera = game->renderer.camera;
     sfVector2i pos = sfMouse_getPositionRenderWindow(window);
     float dx = (float)(pos.x - camera->pos_screen.x);
     float dy = (float)(pos.y - camera->pos_screen.y);
@@ -51,6 +50,13 @@ void camera_update(game_t *game)
         sfMouse_setPositionRenderWindow(camera->pos_screen, window);
         camera->updated_this_frame = true;
     }
+}
+
+void camera_update(game_t *game)
+{
+    camera_t *camera = game->renderer.camera;
+
+    camera_handle_mouse(game, camera);
     camera_handle_input(camera);
     camera_apply_physics(camera, game->delta_time);
     camera->updated_this_frame = true;

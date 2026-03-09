@@ -2,8 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** camera_apply_physics.c
 ** File description:
-** Function to apply physics to the camera, including gravity and collision
-* handling
+** Function to apply physics to the camera
 */
 #include "camera/camera.h"
 #include "main.h"
@@ -26,7 +25,7 @@ static void handle_velociy(camera_t *camera, float delta_time)
     new_pos.x += camera->velocity.x * delta_time;
     new_pos.y += camera->velocity.y * delta_time;
     new_pos.z += camera->velocity.z * delta_time;
-    camera_handle_collisions(camera, &new_pos, delta_time);
+    camera_handle_collisions(camera, &new_pos);
 }
 
 int camera_apply_physics(camera_t *camera, float delta_time)
