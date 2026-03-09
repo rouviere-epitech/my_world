@@ -13,10 +13,11 @@
 int my_strlen(char const *str);
 void blocks_quicksort(block_t **blocks, int low, int high);
 void chunks_quicksort(chunk_t **chunks, int low, int high);
-sfVector3f add_vectors(const sfVector3f *a, const sfVector3f *b);
-sfVector3f rotate_yaw_pitch(const sfVector3f *v, const sfVector3f *angles);
-float sfVector3f_distance(sfVector3f *a, sfVector3f *b);
-bool vector3i_cmp(vector3i_t a, vector3i_t b);
+void add_vectors(const sfVector3f *a, const sfVector3f *b, sfVector3f *result);
+void rotate_yaw_pitch(const sfVector3f *v, const sfVector3f *angles,
+    sfVector3f *result);
+float sfvector3f_distance(sfVector3f *a, sfVector3f *b);
+bool vector3i_cmp(const vector3i_t *a, const vector3i_t *b);
 float vector3i_distance(vector3i_t *a, vector3i_t *b);
 
 #endif /* UTILS_H */

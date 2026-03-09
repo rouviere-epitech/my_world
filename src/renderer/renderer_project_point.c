@@ -9,19 +9,19 @@
 #include "renderer/renderer.h"
 #include "utils.h"
 
-static sfVector2f perspective_project(const sfVector3f *v,
+static void perspective_project(const sfVector3f *v,
     float zoom,
-    const sfVector2i *screen_center)
+    const sfVector2i *screen_center,
+    sfVector2f *p)
 {
-    sfVector2f p;
     float depth = (v->y != 0) ? v->y : 0.0001f;
 
-    p.x = (v->x / depth) * zoom + screen_center->x;
-    p.y = -(v->z / depth) * zoom + screen_center->y;
-    return p;
+    p->x = (v->x / depth) * zoom + screen_center->x;
+    p->y = -(v->z / depth) * zoom + screen_center->y;
 }
 
-sfVector2f renderer_project_point(renderer_t *renderer, const sfVector3f *point)
+void renderer_project_point(renderer_t *renderer, const sfVector3f *point,
+    sfVector2f *out)
 {
     sfVector3f relative;
     sfVector3f rotated;
@@ -30,6 +30,6 @@ sfVector2f renderer_project_point(renderer_t *renderer, const sfVector3f *point)
     relative.x = point->x - renderer->camera->pos.x;
     relative.y = point->y - renderer->camera->pos.y;
     relative.z = point->z - renderer->camera->pos.z;
-    rotated = rotate_yaw_pitch(&relative, &renderer->camera->angle);
-    return perspective_project(&rotated, zoom, &renderer->camera->pos_screen);
+    rotate_yaw_pitch(&relative, &renderer->camera->angle, &rotated);
+    perspective_project(&rotated, zoom, &renderer->camera->pos_screen, out);
 }

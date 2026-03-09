@@ -7,12 +7,9 @@
 #include <SFML/System/Vector3.h>
 #include "utils.h"
 
-sfVector3f add_vectors(const sfVector3f *a, const sfVector3f *b)
+void add_vectors(const sfVector3f *a, const sfVector3f *b, sfVector3f *result)
 {
-    sfVector3f result;
-
-    result.x = a->x + b->x;
-    result.y = a->y + b->y;
-    result.z = a->z + b->z;
-    return result;
+    result->x = a->x + b->x;
+    result->y = a->y + b->y;
+    result->z = a->z + b->z;
 }

@@ -25,7 +25,7 @@ void camera_init(game_t *game, camera_t *camera);
 void camera_update(game_t *game);
 void camera_register_events(game_t *game);
 void camera_default_view(game_t *game, camera_t *camera);
-sfVector3f camera_get_forward(camera_t *camera);
+void camera_get_forward(camera_t *camera, sfVector3f *out);
 
 void camera_register_reset_view(game_t *game);
 

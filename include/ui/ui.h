@@ -40,8 +40,6 @@ typedef struct iso_metrics_s {
     float sh;
 } iso_metrics_t;
 
-ui_element_t *ui_create_place_button(void);
-void ui_render(game_t *game, ui_element_t *element);
 void ui_render_image(game_t *game, ui_image_t *image);
 ui_image_t *ui_image_create(const char *path, const sfVector2f *pos,
     const sfVector2f *scale);

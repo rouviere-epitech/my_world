@@ -57,8 +57,8 @@ static int world_place_block(game_t *game)
 
     if (!world->target_block || !item || !item->is_block)
         return SUCCESS;
-    target_pos =
-        block_get_neighbor_pos(world->target_block, world->target_face->type);
+    block_get_neighbor_pos(world->target_block, world->target_face->type,
+        &target_pos);
     chunk = world_get_chunk_at(world, &target_pos);
     if (!chunk) {
         chunk = create_chunk_for_block(game, &target_pos);

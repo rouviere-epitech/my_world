@@ -10,9 +10,12 @@
 
 float chunk_calculate_depth(chunk_t *chunk, camera_t *camera)
 {
-    sfVector3f forward = camera_get_forward(camera);
-    float dx = (chunk->pos.x + (CHUNK_SIZE / 2.0f)) - camera->pos.x;
-    float dy = (chunk->pos.y + (CHUNK_SIZE / 2.0f)) - camera->pos.y;
+    sfVector3f forward;
+    float dx = 0.0f;
+    float dy = 0.0f;
 
+    camera_get_forward(camera, &forward);
+    dx = (chunk->pos.x + (CHUNK_SIZE / 2.0f)) - camera->pos.x;
+    dy = (chunk->pos.y + (CHUNK_SIZE / 2.0f)) - camera->pos.y;
     return dx * forward.x + dy * forward.y;
 }

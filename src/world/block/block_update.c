@@ -20,8 +20,8 @@ static void project_corners(renderer_t *renderer, block_t *block)
         pos.y = corner->pos.y;
         pos.z = corner->pos.z;
         corner->visible = renderer_is_point_visible(renderer, &pos);
-        block->corners[i].projected_pos =
-            renderer_project_point(renderer, &pos);
+        renderer_project_point(renderer, &pos,
+            &block->corners[i].projected_pos);
     }
 }
 

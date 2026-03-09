@@ -71,7 +71,8 @@ block_t *block_create(world_t *world, vector3i_t *pos, item_t *item);
 void block_update(game_t *game, block_t *block);
 int block_render(game_t *game, block_t *block);
 void block_destroy(block_t *block);
-vector3i_t block_get_neighbor_pos(block_t *block, face_type_t face);
+void block_get_neighbor_pos(block_t *block, face_type_t face,
+    vector3i_t *out);
 block_t *block_get_neighbor(block_t *block, face_type_t face);
 face_type_t block_face_get_opposite(face_type_t type);
 float block_calculate_depth(block_t *block, camera_t *camera);

@@ -8,11 +8,9 @@
 #include <math.h>
 #include "camera/camera.h"
 
-sfVector3f camera_get_forward(camera_t *camera)
+void camera_get_forward(camera_t *camera, sfVector3f *out)
 {
-    sfVector3f dir;
-    dir.x = cosf(camera->angle.x) * -sinf(camera->angle.y);
-    dir.y = cosf(camera->angle.x) * cosf(camera->angle.y);
-    dir.z = sinf(camera->angle.x);
-    return dir;
+    out->x = cosf(camera->angle.x) * -sinf(camera->angle.y);
+    out->y = cosf(camera->angle.x) * cosf(camera->angle.y);
+    out->z = sinf(camera->angle.x);
 }

@@ -15,7 +15,6 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
     camera_t *camera = game->renderer.camera;
-    ui_element_t *place_button = ui_create_place_button();
 
     sfClock_restart(game->clock);
     while (sfRenderWindow_isOpen(window)) {
@@ -29,7 +28,6 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
         world_update(game, &game->world);
         world_render(game, &game->world);
         ui_render_toolbar(game);
-        ui_render(game, place_button);
         ui_render_hand(game, hand);
         sfRenderWindow_display(window);
     }

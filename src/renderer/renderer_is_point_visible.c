@@ -22,7 +22,7 @@ bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
     relative.x = point->x - camera->pos.x;
     relative.y = point->y - camera->pos.y;
     relative.z = point->z - camera->pos.z;
-    rotated = rotate_yaw_pitch(&relative, &camera->angle);
+    rotate_yaw_pitch(&relative, &camera->angle, &rotated);
     if (rotated.y <= 0.0f)
         return false;
     px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;

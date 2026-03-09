@@ -7,7 +7,7 @@
 #include "utils.h"
 #include "vector3i.h"
 
-bool vector3i_cmp(vector3i_t a, vector3i_t b)
+bool vector3i_cmp(const vector3i_t *a, const vector3i_t *b)
 {
-    return a.x == b.x && a.y == b.y && a.z == b.z;
+    return a->x == b->x && a->y == b->y && a->z == b->z;
 }

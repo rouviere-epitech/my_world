@@ -10,10 +10,14 @@
 
 float block_calculate_depth(block_t *block, camera_t *camera)
 {
-    sfVector3f forward = camera_get_forward(camera);
-    float dx = (block->pos.x + 0.5f) - camera->pos.x;
-    float dy = (block->pos.y + 0.5f) - camera->pos.y;
-    float dz = (block->pos.z + 0.5f) - camera->pos.z;
+    sfVector3f forward;
+    float dx = 0.0f;
+    float dy = 0.0f;
+    float dz = 0.0f;
 
+    camera_get_forward(camera, &forward);
+    dx = (block->pos.x + 0.5f) - camera->pos.x;
+    dy = (block->pos.y + 0.5f) - camera->pos.y;
+    dz = (block->pos.z + 0.5f) - camera->pos.z;
     return dx * forward.x + dy * forward.y + dz * forward.z;
 }

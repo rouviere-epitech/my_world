@@ -43,18 +43,17 @@ static void block_apply_vertical_offset(vector3i_t *neighbor_pos,
     }
 }
 
-vector3i_t block_get_neighbor_pos(block_t *block, face_type_t face)
+void block_get_neighbor_pos(block_t *block, face_type_t face, vector3i_t *out)
 {
-    vector3i_t neighbor_pos = block->pos;
-
-    block_apply_horizontal_offset(&neighbor_pos, face);
-    block_apply_vertical_offset(&neighbor_pos, face);
-    return neighbor_pos;
+    *out = block->pos;
+    block_apply_horizontal_offset(out, face);
+    block_apply_vertical_offset(out, face);
 }
 
 block_t *block_get_neighbor(block_t *block, face_type_t face)
 {
-    vector3i_t neighbor_pos = block_get_neighbor_pos(block, face);
+    vector3i_t neighbor_pos;
 
+    block_get_neighbor_pos(block, face, &neighbor_pos);
     return world_get_block_at(block->world, &neighbor_pos);
 }

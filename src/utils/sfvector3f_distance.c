@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** sfVector3f_distance.c
+** sfvector3f_distance.c
 ** File description:
 ** Function to calculate the distance between two sfVector3f vectors
 */
@@ -8,7 +8,7 @@
 #include <math.h>
 #include "utils.h"
 
-float sfVector3f_distance(sfVector3f *a, sfVector3f *b)
+float sfvector3f_distance(sfVector3f *a, sfVector3f *b)
 {
     float dx = a->x - b->x;
     float dy = a->y - b->y;
