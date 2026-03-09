@@ -17,6 +17,5 @@ sfVector3f rotate_yaw_pitch(const sfVector3f *v, const sfVector3f *angles);
 float sfVector3f_distance(sfVector3f *a, sfVector3f *b);
 bool vector3i_cmp(vector3i_t a, vector3i_t b);
 float vector3i_distance(vector3i_t *a, vector3i_t *b);
-vector3i_t get_block_pos(sfVector3f *vector);
 
 #endif /* UTILS_H */

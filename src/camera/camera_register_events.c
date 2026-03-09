@@ -10,5 +10,4 @@
 void camera_register_events(game_t *game)
 {
     camera_register_reset_view(game);
-    camera_register_zoom(game);
 }

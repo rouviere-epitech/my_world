@@ -11,17 +11,17 @@
 
 static void project_corners(renderer_t *renderer, block_t *block)
 {
-    sfVector3f world_pos;
+    sfVector3f pos;
     block_corner_t *corner = NULL;
 
     for (int i = 0; i < 8; i++) {
         corner = &block->corners[i];
-        world_pos.x = corner->pos.x;
-        world_pos.y = corner->pos.y;
-        world_pos.z = corner->pos.z;
-        corner->visible = renderer_is_point_visible(renderer, &world_pos);
+        pos.x = corner->pos.x;
+        pos.y = corner->pos.y;
+        pos.z = corner->pos.z;
+        corner->visible = renderer_is_point_visible(renderer, &pos);
         block->corners[i].projected_pos =
-            renderer_project_point(renderer, &world_pos);
+            renderer_project_point(renderer, &pos);
     }
 }
 

@@ -16,6 +16,7 @@ typedef struct world_s {
     int size_x;
     int size_y;
     array_t *chunks;
+    block_t *target_block;
 } world_t;
 
 int world_init(game_t *game, int size);

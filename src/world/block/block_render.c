@@ -4,36 +4,63 @@
 ** File description:
 ** Block rendering functions
 */
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <SFML/System/Vector2.h>
+#include <math.h>
 #include "game/game.h"
 #include "main.h"
 #include "world/block.h"
 #include "world/contracts.h"
 
-static void block_render_face_border(game_t *game, block_face_t *face)
+static void append_thick_line(sfVertexArray *va,
+    sfVector2f start,
+    sfVector2f end,
+    float thickness,
+    sfUint8 alpha)
 {
-    sfVertex border_vertices[5];
-    sfVertex *vertex = NULL;
+    sfVector2f perp = {-(end.y - start.y), end.x - start.x};
+    float len = sqrt(perp.x * perp.x + perp.y * perp.y);
+    sfVertex quad[4];
 
+    if (len == 0)
+        return;
+    perp.x = (perp.x / len) * (thickness / 2.0f);
+    perp.y = (perp.y / len) * (thickness / 2.0f);
+    quad[0].position = (sfVector2f){start.x + perp.x, start.y + perp.y};
+    quad[1].position = (sfVector2f){end.x + perp.x, end.y + perp.y};
+    quad[2].position = (sfVector2f){end.x - perp.x, end.y - perp.y};
+    quad[3].position = (sfVector2f){start.x - perp.x, start.y - perp.y};
+    for (int i = 0; i < 4; i++)
+        quad[i].color = (sfColor){0, 0, 0, alpha};
+    for (int i = 0; i < 4; i++)
+        sfVertexArray_append(va, quad[i]);
+}
+
+static void
+block_render_face_border(game_t *game, block_face_t *face, bool is_target)
+{
+    sfVertexArray *va = sfVertexArray_create();
+    sfVertex *v0, *v1;
+    sfUint8 alpha = is_target ? 255 : 25;
+    float thickness = is_target ? 2.0f : 1.0f;
+    sfRenderStates states = sfRenderStates_default();
+
+    states.blendMode = sfBlendAlpha;
+    sfVertexArray_setPrimitiveType(va, sfQuads);
     for (int i = 0; i < 4; i++) {
-        vertex = sfVertexArray_getVertex(face->vertices, i);
-        border_vertices[i].position = vertex->position;
-        border_vertices[i].color = sfBlack;
+        v0 = sfVertexArray_getVertex(face->vertices, i);
+        v1 = sfVertexArray_getVertex(face->vertices, (i + 1) % 4);
+        append_thick_line(va, v0->position, v1->position, thickness, alpha);
     }
-    border_vertices[4].position = border_vertices[0].position;
-    border_vertices[4].color = sfBlack;
-    sfRenderWindow_drawPrimitives(game->renderer.window,
-        border_vertices,
-        5,
-        sfLinesStrip,
-        NULL);
+    sfRenderWindow_drawVertexArray(game->renderer.window, va, &states);
+    sfVertexArray_destroy(va);
 }
 
 int block_render(game_t *game, block_t *block)
 {
     block_face_t *face = NULL;
     sfRenderWindow *window = game->renderer.window;
+    bool is_target = game->world.target_block == block;
 
     for (int i = 0; i < 6; i++) {
         face = &block->faces[i];
@@ -41,7 +68,7 @@ int block_render(game_t *game, block_t *block)
             !face->front_facing)
             continue;
         sfRenderWindow_drawVertexArray(window, face->vertices, &face->states);
-        block_render_face_border(game, &block->faces[i]);
+        block_render_face_border(game, &block->faces[i], is_target);
     }
     return SUCCESS;
 }
