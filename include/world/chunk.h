@@ -10,12 +10,14 @@
     #include <array.h>
     #include "game/contracts.h"
     #include "world/contracts.h"
+    #include "camera/camera.h"
     #define CHUNK_SIZE 16
     #define CHUNK_HEIGHT 256
 
 typedef struct chunk_s {
     array_t *blocks;
     sfVector2i pos;
+    float camera_depth;
 } chunk_t;
 
 chunk_t *chunk_create(sfVector2i *pos);
@@ -23,5 +25,6 @@ int chunk_init_platform(game_t *game, chunk_t *chunk);
 void chunk_update(game_t *game, chunk_t *chunk);
 void chunk_render(game_t *game, chunk_t *chunk);
 void chunk_destroy(chunk_t *chunk);
+float chunk_calculate_depth(block_t *block, camera_t *camera);
 
 #endif /* CHUNK_H */
