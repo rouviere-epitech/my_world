@@ -11,6 +11,7 @@
     #include "vector3i.h"
     #include "world/contracts.h"
     #include "game/contracts.h"
+    #include "registry/item.h"
 
 typedef struct world_s {
     int size_x;
@@ -26,7 +27,9 @@ void world_render(game_t *game, world_t *world);
 void world_clean(world_t *world);
 chunk_t *world_get_chunk_at(world_t *world, vector3i_t *pos);
 block_t *world_get_block_at(world_t *world, vector3i_t *pos);
+int world_place_block(world_t *world, item_t *item, vector3i_t *pos);
 void world_update_target_block(game_t *game);
 void world_register_interact_block(game_t *game);
+int world_place_tree(game_t *game, vector3i_t *pos);
 
 #endif /* WORLD_H */
