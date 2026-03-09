@@ -2,12 +2,12 @@
 ** EPITECH PROJECT, 2026
 ** get_block_pos_from_vector.c
 ** File description:
-** Function to convert a 3D vector position to block coordinates by flooring the values
+** Function to convert a 3D vector position to block coordinates
 */
 #include <SFML/System/Vector3.h>
 #include <math.h>
-#include "vector3i.h"
 #include "utils.h"
+#include "vector3i.h"
 
 vector3i_t get_block_pos_from_vector(sfVector3f *vector)
 {

@@ -28,6 +28,7 @@ bool renderer_is_point_visible(renderer_t *renderer, const sfVector3f *point)
         return false;
     px = (rotated.x / rotated.y) * zoom + camera->pos_screen.x;
     pz = -(rotated.z / rotated.y) * zoom + camera->pos_screen.y;
-    return (px >= -margin && px <= camera->pos_screen.x * 2 + margin &&
-            pz >= -margin && pz <= camera->pos_screen.y * 2 + margin);
+    if (px < -margin || px > camera->pos_screen.x * 2 + margin)
+        return false;
+    return pz >= -margin && pz <= camera->pos_screen.y * 2 + margin;
 }

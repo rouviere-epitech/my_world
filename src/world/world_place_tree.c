@@ -27,9 +27,8 @@ static void world_place_relative_block(world_t *world,
 static void
 place_tree_leaf_layer1_1(world_t *world, item_t *item, vector3i_t *base)
 {
-    vector3i_t offset = {0, 1, 0};
+    vector3i_t offset = {0, 1, 2};
 
-    offset = (vector3i_t){0, 1, 2};
     world_place_relative_block(world, item, base, &offset);
     offset = (vector3i_t){0, -1, 2};
     world_place_relative_block(world, item, base, &offset);
@@ -45,7 +44,13 @@ place_tree_leaf_layer1_1(world_t *world, item_t *item, vector3i_t *base)
     world_place_relative_block(world, item, base, &offset);
     offset = (vector3i_t){1, 1, 2};
     world_place_relative_block(world, item, base, &offset);
-    offset = (vector3i_t){2, 0, 2};
+}
+
+static void
+place_tree_leaf_layer1_2(world_t *world, item_t *item, vector3i_t *base)
+{
+    vector3i_t offset = {2, 0, 2};
+
     world_place_relative_block(world, item, base, &offset);
     offset = (vector3i_t){-2, 0, 2};
     world_place_relative_block(world, item, base, &offset);
@@ -95,6 +100,7 @@ int world_place_tree(game_t *game, vector3i_t *pos)
 
     place_tree_trunk(world, wood, pos);
     place_tree_leaf_layer1_1(world, leaf, pos);
+    place_tree_leaf_layer1_2(world, leaf, pos);
     place_tree_leaf_layer2(world, leaf, pos);
     return SUCCESS;
 }

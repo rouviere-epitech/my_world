@@ -7,6 +7,7 @@
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/BlendMode.h>
 #include <SFML/Graphics/Transform.h>
+#include <SFML/System/Vector2.h>
 #include <stdlib.h>
 #include "main.h"
 #include "registry/item.h"
@@ -31,19 +32,42 @@ static void init_face_states(block_face_t *face, sfTexture *texture)
     face->states.shader = NULL;
 }
 
+static void append_quad_vertices(sfVertexArray *vertices,
+    const sfVector2u *texture_size,
+    sfVector2u *pos,
+    float step)
+{
+    float u0 = pos->y * step;
+    float u1 = (pos->y + 1) * step;
+    float v0 = pos->x * step;
+    float v1 = (pos->x + 1) * step;
+    float u = 0.0f;
+    float v = 0.0f;
+    sfVertex vertex;
+
+    vertex.color = sfWhite;
+    vertex.position.x = 0;
+    vertex.position.y = 0;
+    for (int i = 0; i < 4; i++) {
+        u = (i == 0 || i == 3) ? u0 : u1;
+        v = (i == 0 || i == 1) ? v0 : v1;
+        vertex.texCoords.x = u * texture_size->x;
+        vertex.texCoords.y = v * texture_size->y;
+        sfVertexArray_append(vertices, vertex);
+    }
+}
+
 static void append_face_vertices(block_face_t *face,
     const sfVector2u *texture_size)
 {
-    sfVertex vertex;
+    float step = 1.0f / SUBDIVISIONS;
+    sfVector2u pos = {0, 0};
 
-    vertex.position.x = 0;
-    vertex.position.y = 0;
-    vertex.color = sfWhite;
     sfVertexArray_setPrimitiveType(face->vertices, sfQuads);
-    for (int i = 0; i < 4; i++) {
-        vertex.texCoords.x = (i == 1 || i == 2) ? 0 : texture_size->x;
-        vertex.texCoords.y = (i == 2 || i == 3) ? 0 : texture_size->y;
-        sfVertexArray_append(face->vertices, vertex);
+    for (pos.x = 0; pos.x < SUBDIVISIONS; pos.x++) {
+        for (pos.y = 0; pos.y < SUBDIVISIONS; pos.y++) {
+            append_quad_vertices(face->vertices, texture_size, &pos, step);
+        }
     }
 }
 

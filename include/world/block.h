@@ -13,6 +13,7 @@
     #include "vector3i.h"
     #include "camera/camera.h"
     #include "registry/item.h"
+    #define SUBDIVISIONS 4
 
 static const int FACE_CORNER_INDICES[6][4] = {
     {0, 1, 2, 3},
@@ -74,7 +75,12 @@ void block_destroy(block_t *block);
 void block_get_neighbor_pos(block_t *block, face_type_t face,
     vector3i_t *out);
 block_t *block_get_neighbor(block_t *block, face_type_t face);
-face_type_t block_face_get_opposite(face_type_t type);
 float block_calculate_depth(block_t *block, camera_t *camera);
+
+void block_face_update(game_t *game, block_t *block, block_face_t *face);
+face_type_t block_face_get_opposite(face_type_t type);
+void block_face_render_border(game_t *game,
+    block_face_t *face,
+    bool is_target);
 
 #endif /* BLOCK_H */
