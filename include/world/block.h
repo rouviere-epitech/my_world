@@ -13,7 +13,7 @@
     #include "vector3i.h"
     #include "camera/camera.h"
     #include "registry/item.h"
-    #define SUBDIVISIONS 4
+    #define SUBDIVISIONS 3
 
 static const int FACE_CORNER_INDICES[6][4] = {
     {0, 1, 2, 3},
