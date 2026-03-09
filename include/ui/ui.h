@@ -52,4 +52,5 @@ void toolbar_render_block_item(sfRenderWindow *window, item_t *item,
 void toolbar_render_item(sfRenderWindow *window, sfTexture *texture,
     const sfVector2f *pos, const sfVector2f *size);
 void ui_render_hand(game_t *game, ui_image_t *hand);
+void ui_render_crosshair(game_t *game);
 #endif // UI_H

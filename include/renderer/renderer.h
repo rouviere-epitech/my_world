@@ -14,6 +14,7 @@
 
 typedef struct renderer_s {
     sfRenderWindow *window;
+    sfVector2u window_size;
     camera_t *camera;
 } renderer_t;
 

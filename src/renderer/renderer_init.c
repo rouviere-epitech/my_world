@@ -28,6 +28,7 @@ int renderer_init(renderer_t *renderer, camera_t *camera)
 {
     renderer->camera = camera;
     renderer->window = create_window();
+    renderer->window_size = sfRenderWindow_getSize(renderer->window);
     if (!renderer->window)
         return ERROR;
     return SUCCESS;

@@ -29,6 +29,7 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
         world_render(game, &game->world);
         ui_render_toolbar(game);
         ui_render_hand(game, hand);
+        ui_render_crosshair(game);
         sfRenderWindow_display(window);
     }
 }
