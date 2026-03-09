@@ -31,5 +31,6 @@ typedef struct item_s {
 
 item_t *item_create(const char *dir_path, const char *name);
 void item_destroy(item_t *item);
+void free_block_texture(block_texture_t *bt);
 
 #endif /* ITEM_H */

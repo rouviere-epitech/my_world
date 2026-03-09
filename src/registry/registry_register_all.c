@@ -37,7 +37,9 @@ int registry_register_all(registry_t *registry)
         return ERROR;
     entry = readdir(dir);
     while (entry != NULL) {
-        if (entry->d_type == DT_REG &&
+        if (strcmp(entry->d_name, ".") != 0 &&
+            strcmp(entry->d_name, "..") != 0 &&
+            entry->d_type == DT_DIR &&
             handle_item_dir(registry, entry) == ERROR) {
             closedir(dir);
             return ERROR;

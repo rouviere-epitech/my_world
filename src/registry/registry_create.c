@@ -20,6 +20,9 @@ registry_t *registry_create(void)
         free(registry);
         return NULL;
     }
-    registry_register_all(registry);
+    if (registry_register_all(registry) != SUCCESS) {
+        registry_destroy(registry);
+        return NULL;
+    }
     return registry;
 }
