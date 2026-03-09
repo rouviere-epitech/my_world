@@ -5,10 +5,11 @@
 ** registry_destroy
 */
 
-#include "registry.h"
+#include "registry/registry.h"
 #include <stdlib.h>
 
-void registry_destroy(registry_t *registry){
+void registry_destroy(registry_t *registry)
+{
     if (registry == NULL)
         return;
     array_destroy(registry->items, 1);

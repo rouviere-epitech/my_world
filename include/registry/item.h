@@ -30,6 +30,7 @@ typedef struct item_s {
 } item_t;
 
 item_t *item_create(const char *dir_path, const char *name);
+int item_load_resource(item_t *item, const char *dir_path);
 void item_destroy(item_t *item);
 void free_block_texture(block_texture_t *bt);
 

@@ -10,6 +10,7 @@
 #include "main.h"
 #include "registry/item.h"
 #include "registry/registry.h"
+#include <string.h>
 
 static int handle_item_dir(registry_t *registry, struct dirent *entry)
 {
