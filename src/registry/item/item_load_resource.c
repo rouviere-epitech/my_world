@@ -19,14 +19,25 @@ static bool file_exists(const char *dir_path, const char *filename)
     return stat(path, &st) == 0;
 }
 
-static sfTexture *load_texture(const char *dir_path, const char *filename)
+static sfTexture *try_load(const char *dir_path, const char *base,
+    const char *ext)
 {
     char path[256];
+    struct stat st;
 
-    if (!file_exists(dir_path, filename))
+    snprintf(path, sizeof(path), "%s/%s.%s", dir_path, base, ext);
+    if (stat(path, &st) != 0)
         return NULL;
-    snprintf(path, sizeof(path), "%s/%s", dir_path, filename);
     return sfTexture_createFromFile(path, NULL);
+}
+
+static sfTexture *load_texture(const char *dir_path, const char *basename)
+{
+    sfTexture *tex = try_load(dir_path, basename, "jpg");
+
+    if (tex)
+        return tex;
+    return try_load(dir_path, basename, "png");
 }
 
 static void destroy_side_textures(block_texture_t *bt)
@@ -44,10 +55,10 @@ static void destroy_side_textures(block_texture_t *bt)
 static int load_separate_side_textures(block_texture_t *bt,
     const char *dir_path)
 {
-    bt->front = load_texture(dir_path, "front.jpg");
-    bt->back = load_texture(dir_path, "back.jpg");
-    bt->left = load_texture(dir_path, "left.jpg");
-    bt->right = load_texture(dir_path, "right.jpg");
+    bt->front = load_texture(dir_path, "front");
+    bt->back = load_texture(dir_path, "back");
+    bt->left = load_texture(dir_path, "left");
+    bt->right = load_texture(dir_path, "right");
     if (!bt->front || !bt->back || !bt->left || !bt->right) {
         destroy_side_textures(bt);
         return ERROR;
@@ -57,7 +68,7 @@ static int load_separate_side_textures(block_texture_t *bt,
 
 static int load_block_side_texture(block_texture_t *bt, const char *dir_path)
 {
-    sfTexture *texture = load_texture(dir_path, "side.jpg");
+    sfTexture *texture = load_texture(dir_path, "side");
 
     if (texture) {
         bt->front = texture;
@@ -89,14 +100,14 @@ static void destroy_top_bottom(block_texture_t *bt)
 
 static int load_block_texture(block_texture_t *bt, const char *dir_path)
 {
-    sfTexture *texture = load_texture(dir_path, "face.jpg");
+    sfTexture *texture = load_texture(dir_path, "face");
 
     if (texture) {
         set_all_block_faces(bt, texture);
         return SUCCESS;
     }
-    bt->top = load_texture(dir_path, "top.jpg");
-    bt->bottom = load_texture(dir_path, "bottom.jpg");
+    bt->top = load_texture(dir_path, "top");
+    bt->bottom = load_texture(dir_path, "bottom");
     if (load_block_side_texture(bt, dir_path) != SUCCESS) {
         destroy_top_bottom(bt);
         return ERROR;
@@ -116,7 +127,7 @@ int item_load_resource(item_t *item, const char *dir_path)
             return ERROR;
         return SUCCESS;
     }
-    item->resource.item_texture = load_texture(dir_path, "item.jpg");
+    item->resource.item_texture = load_texture(dir_path, "item");
     if (!item->resource.item_texture)
         return ERROR;
     return SUCCESS;

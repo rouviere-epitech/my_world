@@ -26,6 +26,7 @@ static int game_create_init(game_t *game, int size)
         game->toolbar.slots[i] = NULL;
     game->toolbar.selected = 0;
     game->toolbar.slots[0] = registry_get_item(game->registry, "stone");
+    game->toolbar.slots[1] = registry_get_item(game->registry, "dirt");
     if (world_init(game, size) == ERROR)
         return ERROR;
     camera_init(game, &game->camera);
