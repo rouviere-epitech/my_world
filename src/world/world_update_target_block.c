@@ -13,36 +13,68 @@
 #include "world/contracts.h"
 #include "world/world.h"
 
-static void get_block_pos_from_vector(sfVector3f *vector, vector3i_t *block_pos)
+static vector3i_t get_block_pos_from_vector(sfVector3f *vector)
 {
-    block_pos->x = (int)floorf(vector->x);
-    block_pos->y = (int)floorf(vector->y);
-    block_pos->z = (int)floorf(vector->z);
+    vector3i_t block_pos;
+
+    block_pos.x = (int)floorf(vector->x);
+    block_pos.y = (int)floorf(vector->y);
+    block_pos.z = (int)floorf(vector->z);
+    return block_pos;
+}
+
+static void handle_next_ray_step(vector3i_t *voxel,
+    sfVector3f *tMax,
+    sfVector3f *tDelta,
+    vector3i_t *step)
+{
+    if (tMax->x < tMax->y && tMax->x < tMax->z) {
+        voxel->x += step->x;
+        tMax->x += tDelta->x;
+    } else if (tMax->y < tMax->z) {
+        voxel->y += step->y;
+        tMax->y += tDelta->y;
+    } else {
+        voxel->z += step->z;
+        tMax->z += tDelta->z;
+    }
+}
+
+static sfVector3f
+get_initial_t_max(sfVector3f *origin, sfVector3f *dir, vector3i_t *voxel)
+{
+    sfVector3f tMax;
+    float vx = voxel->x + (dir->x > 0);
+    float vy = voxel->y + (dir->y > 0);
+    float vz = voxel->z + (dir->z > 0);
+
+    tMax.x = (vx - origin->x) / dir->x;
+    tMax.y = (vy - origin->y) / dir->y;
+    tMax.z = (vz - origin->z) / dir->z;
+    return tMax;
 }
 
 static block_t *
-world_get_block_from_ray(game_t *game, sfVector3f *origin, sfVector3f *forward)
+world_get_block_from_ray(game_t *game, sfVector3f *origin, sfVector3f *dir)
 {
-    vector3i_t voxel;
-    vector3i_t origin_block;
+    vector3i_t voxel = get_block_pos_from_vector(origin);
+    vector3i_t step = {dir->x > 0 ? 1 : -1,
+        dir->y > 0 ? 1 : -1,
+        dir->z > 0 ? 1 : -1};
+    sfVector3f tMax = get_initial_t_max(origin, dir, &voxel);
+    sfVector3f tDelta;
     block_t *block = NULL;
-    sfVector3f pos = {0, 0, 0};
 
-    get_block_pos_from_vector(origin, &voxel);
-    origin_block = voxel;
-    for (float t = 0.0f; !block && t < 8.0f; t += 0.1f) {
-        pos.x = origin->x + forward->x * t;
-        pos.y = origin->y + forward->y * t;
-        pos.z = origin->z + forward->z * t;
-        voxel.x = (int)floorf(pos.x);
-        voxel.y = (int)floorf(pos.y);
-        voxel.z = (int)floorf(pos.z);
-        if (voxel.x == origin_block.x && voxel.y == origin_block.y &&
-            voxel.z == origin_block.z)
-            continue;
+    tDelta.x = fabsf(1.0f / dir->x);
+    tDelta.y = fabsf(1.0f / dir->y);
+    tDelta.z = fabsf(1.0f / dir->z);
+    for (int i = 0; i < 128; i++) {
         block = world_get_block_at(&game->world, &voxel);
+        if (block)
+            return block;
+        handle_next_ray_step(&voxel, &tMax, &tDelta, &step);
     }
-    return block;
+    return NULL;
 }
 
 static face_type_t
