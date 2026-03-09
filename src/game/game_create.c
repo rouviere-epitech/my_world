@@ -27,6 +27,9 @@ static int game_create_init(game_t *game, int size)
     game->clock = sfClock_create();
     if (!game->clock)
         return ERROR;
+    game->registry = registry_create();
+    if (!game->registry || registry_register_all(game->registry) == ERROR)
+        return ERROR;
     return SUCCESS;
 }
 

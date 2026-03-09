@@ -13,6 +13,7 @@
     #include "game/contracts.h"
     #include "renderer/renderer.h"
     #include "world/world.h"
+    #include "registry/registry.h"
 
 typedef struct game_s {
     world_t world;
@@ -21,6 +22,7 @@ typedef struct game_s {
     array_t *event_handlers;
     sfClock *clock;
     float delta_time;
+    registry_t *registry;
 } game_t;
 
 game_t *game_create(int size);
