@@ -84,7 +84,8 @@ static int create_faces(block_t *block)
         set_face_corners(block, i);
         if (create_face_vertices(block, i) == ERROR)
             return ERROR;
-        update_face_occlusion(block, i);
+        if (!block->item->is_transparent)
+            update_face_occlusion(block, i);
     }
     return SUCCESS;
 }

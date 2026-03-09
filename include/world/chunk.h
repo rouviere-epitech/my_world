@@ -25,6 +25,6 @@ int chunk_init_platform(game_t *game, chunk_t *chunk);
 void chunk_update(game_t *game, chunk_t *chunk);
 void chunk_render(game_t *game, chunk_t *chunk);
 void chunk_destroy(chunk_t *chunk);
-float chunk_calculate_depth(block_t *block, camera_t *camera);
+float chunk_calculate_depth(chunk_t *chunk, camera_t *camera);
 
 #endif /* CHUNK_H */

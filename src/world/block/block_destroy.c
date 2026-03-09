@@ -28,7 +28,8 @@ void block_destroy(block_t *block)
 {
     if (!block)
         return;
-    update_neighbor_occlusion(block);
+    if (!block->item->is_transparent)
+        update_neighbor_occlusion(block);
     for (int i = 0; i < 6; i++) {
         if (block->faces[i].vertices)
             sfVertexArray_destroy(block->faces[i].vertices);

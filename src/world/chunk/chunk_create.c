@@ -19,6 +19,7 @@ chunk_t *chunk_create(sfVector2i *pos)
         return NULL;
     chunk->pos = *pos;
     chunk->blocks = array_create((array_element_destroy_t)block_destroy);
+    chunk->camera_depth = 0.0f;
     if (!chunk->blocks) {
         free(chunk);
         return NULL;

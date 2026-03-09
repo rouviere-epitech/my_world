@@ -19,8 +19,8 @@ static bool file_exists(const char *dir_path, const char *filename)
     return stat(path, &st) == 0;
 }
 
-static sfTexture *try_load(const char *dir_path, const char *base,
-    const char *ext)
+static sfTexture *
+try_load(const char *dir_path, const char *base, const char *ext)
 {
     char path[256];
     struct stat st;
@@ -122,6 +122,7 @@ static int load_block_texture(block_texture_t *bt, const char *dir_path)
 int item_load_resource(item_t *item, const char *dir_path)
 {
     item->is_block = file_exists(dir_path, ".is_block");
+    item->is_transparent = file_exists(dir_path, ".is_transparent");
     if (item->is_block) {
         if (load_block_texture(&item->resource.block_texture, dir_path))
             return ERROR;
