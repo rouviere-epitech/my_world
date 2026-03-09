@@ -9,6 +9,7 @@
 #include <math.h>
 #include "game/game.h"
 #include "main.h"
+#include "utils.h"
 #include "world/chunk.h"
 #include "world/world.h"
 
@@ -57,7 +58,15 @@ static int create_surrounding_chunks(game_t *game, sfVector3f *pos)
 
 void world_update(game_t *game, world_t *world)
 {
-    create_surrounding_chunks(game, &game->camera.pos);
+    vector3i_t pos = get_block_pos_from_vector(&game->camera.pos);
+    chunk_t *chunk = world_get_chunk_at(&game->world, &pos);
+
+    if (!chunk || chunk != world->last_chunk) {
+        create_surrounding_chunks(game, &game->camera.pos);
+        if (!chunk)
+            chunk = world_get_chunk_at(&game->world, &pos);
+        world->last_chunk = chunk;
+    }
     for (int i = 0; i < world->chunks->count; i++) {
         chunk_update(game, world->chunks->data[i]);
     }

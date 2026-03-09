@@ -24,11 +24,13 @@ static void game_start_loop(game_t *game)
         while (sfRenderWindow_pollEvent(window, &event))
             game_on_event(game, &event);
         camera_update(game);
-        sfRenderWindow_clear(window, (sfColor){120, 167, 210, 255});
-        world_update(game, &game->world);
-        world_render(game, &game->world);
-        ui_render(game, &game->ui);
-        sfRenderWindow_display(window);
+        if (camera->updated_this_frame) {
+            sfRenderWindow_clear(window, (sfColor){120, 167, 210, 255});
+            world_update(game, &game->world);
+            world_render(game, &game->world);
+            ui_render(game, &game->ui);
+            sfRenderWindow_display(window);
+        }
     }
 }
 

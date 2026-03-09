@@ -16,6 +16,7 @@ int world_init(game_t *game, int size)
 
     world->size_x = size;
     world->size_y = size;
+    world->last_chunk = NULL;
     world->target_block = NULL;
     world->chunks = array_create((array_element_destroy_t)chunk_destroy);
     if (!world->chunks) {
