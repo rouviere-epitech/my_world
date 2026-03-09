@@ -24,7 +24,7 @@ typedef struct game_s {
     sfClock *clock;
     float delta_time;
     registry_t *registry;
-    toolbar_t toolbar;
+    ui_t ui;
 } game_t;
 
 game_t *game_create(int size);

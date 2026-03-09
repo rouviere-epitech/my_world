@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "game/game.h"
 #include "renderer/renderer.h"
+#include "ui/ui.h"
 #include "world/world.h"
 
 void game_destroy(game_t *game)
@@ -14,6 +15,7 @@ void game_destroy(game_t *game)
     if (!game)
         return;
     sfClock_destroy(game->clock);
+    ui_clean(&game->ui);
     world_clean(&game->world);
     renderer_clean(&game->renderer);
     array_destroy(game->event_handlers, 1);

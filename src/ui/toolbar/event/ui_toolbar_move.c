@@ -6,19 +6,20 @@
 */
 #include "game/game.h"
 #include "main.h"
+#include "ui/toolbar.h"
 
-static int ui_move_toolbar_handler(game_t *game, sfEvent *event)
+static int ui_toolbar_handle_move(game_t *game, sfEvent *event)
 {
     if (event->mouseWheelScroll.wheel != sfMouseVerticalWheel)
         return SUCCESS;
     if (event->mouseWheelScroll.delta < 0)
-        game->toolbar.selected = (game->toolbar.selected + 1) % 9;
+        game->ui.toolbar.selected = (game->ui.toolbar.selected + 1) % 9;
     if (event->mouseWheelScroll.delta > 0)
-        game->toolbar.selected = (game->toolbar.selected - 1 + 9) % 9;
+        game->ui.toolbar.selected = (game->ui.toolbar.selected - 1 + 9) % 9;
     return SUCCESS;
 }
 
-void ui_move_toolbar(game_t *game)
+void ui_toolbar_register_move(game_t *game)
 {
     event_handler_t *handler = event_handler_create();
 
@@ -26,6 +27,6 @@ void ui_move_toolbar(game_t *game)
         return;
     handler->type = EVENT_HANDLER_TYPE_GENERAL;
     handler->event_type = sfEvtMouseWheelScrolled;
-    handler->handle_general = ui_move_toolbar_handler;
+    handler->handle_general = ui_toolbar_handle_move;
     game_add_event_handler(game, handler);
 }

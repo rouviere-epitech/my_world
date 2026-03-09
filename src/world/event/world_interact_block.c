@@ -72,8 +72,8 @@ static int world_place_block(game_t *game)
 {
     world_t *world = &game->world;
     vector3i_t target_pos = {0, 0, 0};
-    int slot_index = game->toolbar.selected;
-    item_t *item = game->toolbar.slots[slot_index];
+    int slot_index = game->ui.toolbar.selected;
+    item_t *item = game->ui.toolbar.slots[slot_index];
     chunk_t *chunk = NULL;
 
     if (!world->target_block || !item || !item->is_block)

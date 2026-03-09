@@ -4,9 +4,8 @@
 ** File description:
 ** ui_image_destroy
 */
-
-#include "ui/ui.h"
 #include <stdlib.h>
+#include "ui/image.h"
 
 void ui_image_destroy(ui_image_t *image)
 {

@@ -4,9 +4,8 @@
 ** File description:
 ** ui_image_create
 */
-
-#include "ui/ui.h"
 #include <stdlib.h>
+#include "ui/image.h"
 
 static int ui_image_init_resources(ui_image_t *image, const char *path)
 {
@@ -22,7 +21,8 @@ static int ui_image_init_resources(ui_image_t *image, const char *path)
 }
 
 static void ui_image_setup_sprite(ui_image_t *image,
-    const sfVector2f *pos, const sfVector2f *scale)
+    const sfVector2f *pos,
+    const sfVector2f *scale)
 {
     sfSprite_setTexture(image->sprite, image->texture, sfTrue);
     image->pos = *pos;
@@ -31,7 +31,8 @@ static void ui_image_setup_sprite(ui_image_t *image,
     sfSprite_setScale(image->sprite, *scale);
 }
 
-ui_image_t *ui_image_create(const char *path, const sfVector2f *pos,
+ui_image_t *ui_image_create(const char *path,
+    const sfVector2f *pos,
     const sfVector2f *scale)
 {
     ui_image_t *image = malloc(sizeof(ui_image_t));

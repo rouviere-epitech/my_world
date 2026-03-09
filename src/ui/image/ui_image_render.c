@@ -4,11 +4,10 @@
 ** File description:
 ** ui_render_image
 */
-
-#include "ui/ui.h"
 #include "game/game.h"
+#include "ui/image.h"
 
-void ui_render_image(game_t *game, ui_image_t *image)
+void ui_image_render(game_t *game, ui_image_t *image)
 {
     sfRenderWindow *window = game->renderer.window;
     sfVector2u window_size;

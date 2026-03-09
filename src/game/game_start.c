@@ -10,7 +10,7 @@
 #include "renderer/renderer.h"
 #include "ui/ui.h"
 
-static void game_start_loop(game_t *game, ui_image_t *hand)
+static void game_start_loop(game_t *game)
 {
     sfEvent event;
     sfRenderWindow *window = game->renderer.window;
@@ -27,9 +27,7 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
         sfRenderWindow_clear(window, (sfColor){120, 167, 210, 255});
         world_update(game, &game->world);
         world_render(game, &game->world);
-        ui_render_toolbar(game);
-        ui_render_hand(game, hand);
-        ui_render_crosshair(game);
+        ui_render(game, &game->ui);
         sfRenderWindow_display(window);
     }
 }
@@ -37,13 +35,8 @@ static void game_start_loop(game_t *game, ui_image_t *hand)
 int game_start(void)
 {
     game_t *game = game_create(10);
-    sfVector2f hand_pos = {1920, 1180};
-    sfVector2f hand_scale = {1.2, 1.2};
-    ui_image_t *hand = ui_image_create("assets/hand.png",
-        &hand_pos, &hand_scale);
 
-    game_start_loop(game, hand);
-    ui_image_destroy(hand);
+    game_start_loop(game);
     game_destroy(game);
     return SUCCESS;
 }
