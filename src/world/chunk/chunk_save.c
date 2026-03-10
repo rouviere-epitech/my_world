@@ -40,23 +40,20 @@ int chunk_save(chunk_t *chunk)
     block_t *block = NULL;
     char buffer[BUFFER_LEN];
     size_t buffer_pos = 0;
+    int res = SUCCESS;
 
     if (!file)
         return ERROR;
     setvbuf(file, NULL, _IOFBF, BUFFER_LEN);
-    for (int i = 0; i < chunk->blocks->count; i++) {
+    for (int i = 0; res == SUCCESS && i < chunk->blocks->count; i++) {
         block = chunk->blocks->data[i];
-        if (write_block_to_buffer(file, block, buffer, &buffer_pos) == ERROR) {
-            fclose(file);
-            return ERROR;
-        }
+        if (write_block_to_buffer(file, block, buffer, &buffer_pos) == ERROR)
+            res = ERROR;
     }
-    if (buffer_pos > 0) {
-        if (fwrite(buffer, 1, buffer_pos, file) != buffer_pos) {
-            fclose(file);
-            return ERROR;
-        }
+    if (buffer_pos > 0 && res == SUCCESS) {
+        if (fwrite(buffer, 1, buffer_pos, file) != buffer_pos)
+            res = ERROR;
     }
     fclose(file);
-    return SUCCESS;
+    return res;
 }

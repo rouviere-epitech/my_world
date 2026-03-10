@@ -21,6 +21,6 @@ bool vector3f_equals(const sfVector3f *a, const sfVector3f *b);
 float vector3i_distance(vector3i_t *a, vector3i_t *b);
 vector3i_t get_block_pos_from_vector(sfVector3f *vector);
 int get_procedural_height(int x, int y);
-int generate_chunk_trees(sfVector2i chunk_pos, sfVector2i *trees[3]);
+int generate_chunk_trees(sfVector2i *chunk_pos, sfVector2i *trees[3]);
 
 #endif /* UTILS_H */

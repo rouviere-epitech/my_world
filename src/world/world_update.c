@@ -15,6 +15,7 @@
 static chunk_t *create_chunk_from_pos(game_t *game, sfVector2i *chunk_pos)
 {
     chunk_t *chunk = NULL;
+
     chunk = chunk_create(game->world.map_path, chunk_pos);
     if (!chunk || array_push(game->world.chunks, chunk) == ERROR) {
         chunk_destroy(chunk);
@@ -27,6 +28,7 @@ static chunk_t *create_chunk_from_pos(game_t *game, sfVector2i *chunk_pos)
 static chunk_t *get_or_create_chunk(game_t *game, sfVector2i *chunk_pos)
 {
     chunk_t *chunk = NULL;
+
     for (int i = 0; i < game->world.chunks->count; i++) {
         chunk = game->world.chunks->data[i];
         if (chunk->pos.x == chunk_pos->x && chunk->pos.y == chunk_pos->y)
@@ -64,6 +66,7 @@ update_surrounding_chunks(game_t *game, world_t *world, sfVector3f *pos)
     sfVector2i initial_chunk_pos = {0, 0};
     sfVector2i chunk_pos = {0, 0};
     int index = 0;
+
     initial_chunk_pos.x = floor(pos->x / CHUNK_SIZE);
     initial_chunk_pos.y = floor(pos->y / CHUNK_SIZE);
     for (int i = -1; i <= 1; i++) {

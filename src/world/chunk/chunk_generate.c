@@ -63,7 +63,7 @@ static void chunk_place_trees(game_t *game, chunk_t *chunk)
     sfVector2i tree2 = {0, 0};
     sfVector2i tree3 = {0, 0};
     sfVector2i *tree_positions[3] = {&tree1, &tree2, &tree3};
-    int tree_count = generate_chunk_trees(chunk->pos, tree_positions);
+    int tree_count = generate_chunk_trees(&chunk->pos, tree_positions);
     vector3i_t tree_pos = {0, 0, 0};
     int z = 0;
 
