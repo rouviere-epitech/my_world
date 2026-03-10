@@ -20,5 +20,6 @@ void game_destroy(game_t *game)
     renderer_clean(&game->renderer);
     array_destroy(game->event_handlers, 1);
     registry_destroy(game->registry);
+    sfMusic_destroy(game->music);
     free(game);
 }

@@ -15,6 +15,7 @@
     #include "world/world.h"
     #include "registry/registry.h"
     #include "ui/ui.h"
+    #include "sounds/sounds.h"
 
 typedef struct game_s {
     world_t world;
@@ -25,6 +26,7 @@ typedef struct game_s {
     float delta_time;
     registry_t *registry;
     ui_t ui;
+    sfMusic *music;
 } game_t;
 
 game_t *game_create(char *map);

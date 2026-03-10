@@ -31,7 +31,8 @@ static int game_create_init(game_t *game, char *map)
         return ERROR;
     game_register_window_close(game);
     game->clock = sfClock_create();
-    if (!game->clock)
+    game->music = sounds_playing_music();
+    if (!game->clock || !game->music)
         return ERROR;
     return SUCCESS;
 }
