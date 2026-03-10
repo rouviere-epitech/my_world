@@ -21,5 +21,7 @@ void ui_toolbar_init(game_t *game, ui_t *ui)
         ui->toolbar.slots[i] = NULL;
     }
     ui->toolbar.selected = 0;
+    ui->toolbar.text = sfText_create();
+    sfText_setFont(ui->toolbar.text, ui->font);
     ui_toolbar_register_move(game);
 }

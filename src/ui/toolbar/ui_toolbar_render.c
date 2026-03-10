@@ -43,6 +43,24 @@ static void render_single_slot(game_t *game,
     ui_toolbar_render_item(window, item, pos, size);
 }
 
+static void ui_toolbar_render_text(game_t *game, ui_t *ui, char *name)
+{
+    sfText *text = ui->toolbar.text;
+    sfFont *font = ui->font;
+    sfVector2f pos = {0, 0};
+    sfFloatRect bounds;
+
+    if (!text || !font)
+        return;
+    sfText_setString(text, name);
+    sfText_setCharacterSize(text, 14);
+    bounds = sfText_getLocalBounds(text);
+    pos.x = (1920 - bounds.width) / 2.f - bounds.left;
+    pos.y = 1080 - 80.f - bounds.height / 2.f - bounds.top;
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(game->renderer.window, text, NULL);
+}
+
 void ui_toolbar_render(game_t *game)
 {
     sfRenderWindow *window = game->renderer.window;
@@ -58,4 +76,8 @@ void ui_toolbar_render(game_t *game)
         pos = (sfVector2f){start_x + i * (size.x + gap), y};
         render_single_slot(game, i, &pos, &size);
     }
+    if (game->ui.toolbar.slots[game->ui.toolbar.selected])
+        ui_toolbar_render_text(game,
+            &game->ui,
+            game->ui.toolbar.slots[game->ui.toolbar.selected]->name);
 }

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "world/block.h"
 #include "world/contracts.h"
+#include "world/world.h"
 
 static void update_neighbor_occlusion(block_t *block)
 {
@@ -28,7 +29,7 @@ void block_destroy(block_t *block)
 {
     if (!block)
         return;
-    if (!block->item->is_transparent)
+    if (!block->item->is_transparent && !block->world->destroying)
         update_neighbor_occlusion(block);
     for (int i = 0; i < 6; i++) {
         if (block->faces[i].vertices)

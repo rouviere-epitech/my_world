@@ -71,18 +71,17 @@ void handle_collisions_z(camera_t *camera,
     sfVector3f *temp_pos)
 {
     sfVector3f ground_check = *temp_pos;
+    bool was_falling = camera->velocity.z < 0;
 
     temp_pos->z = new_pos->z;
     if (check_collision(camera, temp_pos)) {
-        if (camera->velocity.z < 0) {
-            camera->on_ground = true;
-            temp_pos->z = floorf(camera->pos.z) + 1.0f;
-        } else {
-            temp_pos->z = camera->pos.z;
-        }
+        temp_pos->z = camera->pos.z;
         camera->velocity.z = 0.0f;
+        if (was_falling) {
+            camera->on_ground = true;
+        }
     } else {
-        ground_check.z -= 0.25f;
+        ground_check.z -= 0.1f;
         camera->on_ground = check_collision(camera, &ground_check);
     }
 }

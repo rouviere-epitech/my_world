@@ -15,6 +15,7 @@ typedef struct ui_s {
     toolbar_t toolbar;
     crosshair_t crosshair;
     ui_image_t *hand;
+    sfFont *font;
 } ui_t;
 
 int ui_init(game_t *game, ui_t *ui);

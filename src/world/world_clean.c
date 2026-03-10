@@ -10,5 +10,6 @@ void world_clean(world_t *world)
 {
     if (!world)
         return;
+    world->destroying = true;
     array_destroy(world->chunks, 1);
 }

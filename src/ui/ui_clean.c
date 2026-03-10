@@ -10,6 +10,9 @@
 
 void ui_clean(ui_t *ui)
 {
+    sfText_destroy(ui->toolbar.text);
+    if (ui->font)
+        sfFont_destroy(ui->font);
     if (ui->hand) {
         ui_image_destroy(ui->hand);
         ui->hand = NULL;

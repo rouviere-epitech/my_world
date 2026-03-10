@@ -23,6 +23,7 @@ typedef struct iso_metrics_s {
 typedef struct toolbar_s {
     item_t *slots[9];
     int selected;
+    sfText *text;
 } toolbar_t;
 
 void ui_toolbar_init(game_t *game, ui_t *ui);
