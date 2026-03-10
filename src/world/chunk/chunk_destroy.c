@@ -15,5 +15,6 @@ void chunk_destroy(chunk_t *chunk)
         return;
     chunk_save(chunk);
     array_destroy(chunk->blocks, 1);
+    free(chunk->path);
     free(chunk);
 }
