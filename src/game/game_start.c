@@ -34,9 +34,9 @@ static void game_start_loop(game_t *game)
     }
 }
 
-int game_start(void)
+int game_start(char *map)
 {
-    game_t *game = game_create(10);
+    game_t *game = game_create(map);
 
     game_start_loop(game);
     game_destroy(game);

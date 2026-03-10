@@ -14,16 +14,15 @@
     #include "registry/item.h"
 
 typedef struct world_s {
-    int size_x;
-    int size_y;
     array_t *chunks;
     block_t *target_block;
     block_face_t *target_face;
     chunk_t *surrounding_chunks[10];
     bool destroying;
+    char *map_path;
 } world_t;
 
-int world_init(game_t *game, int size);
+int world_init(game_t *game, char *map);
 void world_update(game_t *game, world_t *world);
 void world_render(game_t *game, world_t *world);
 void world_clean(world_t *world);

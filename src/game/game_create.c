@@ -13,7 +13,7 @@
 #include "ui/ui.h"
 #include "world/world.h"
 
-static int game_create_init(game_t *game, int size)
+static int game_create_init(game_t *game, char *map)
 {
     game->event_handlers =
         array_create((array_element_destroy_t)event_handler_destroy);
@@ -24,7 +24,7 @@ static int game_create_init(game_t *game, int size)
         return ERROR;
     if (ui_init(game, &game->ui) == ERROR)
         return ERROR;
-    if (world_init(game, size) == ERROR)
+    if (world_init(game, map) == ERROR)
         return ERROR;
     camera_init(game, &game->camera);
     if (renderer_init(&game->renderer, &game->camera) == ERROR)
@@ -36,13 +36,15 @@ static int game_create_init(game_t *game, int size)
     return SUCCESS;
 }
 
-game_t *game_create(int size)
+game_t *game_create(char *map)
 {
     game_t *game = malloc(sizeof(game_t));
 
     if (!game)
         return NULL;
-    if (game_create_init(game, size) == ERROR) {
+    if (map == NULL)
+        map = "default";
+    if (game_create_init(game, map) == ERROR) {
         game_destroy(game);
         return NULL;
     }

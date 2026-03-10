@@ -18,10 +18,14 @@ typedef struct chunk_s {
     array_t *blocks;
     sfVector2i pos;
     float camera_depth;
+    char *path;
 } chunk_t;
 
-chunk_t *chunk_create(sfVector2i *pos);
+chunk_t *chunk_create(char *map_path, sfVector2i *pos);
+int chunk_generate(game_t *game, chunk_t *chunk);
 int chunk_init(game_t *game, chunk_t *chunk);
+int chunk_load(game_t *game, chunk_t *chunk);
+int chunk_save(chunk_t *chunk);
 void chunk_update(game_t *game, chunk_t *chunk);
 void chunk_render(game_t *game, chunk_t *chunk);
 void chunk_destroy(chunk_t *chunk);
