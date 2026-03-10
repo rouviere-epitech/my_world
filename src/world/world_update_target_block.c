@@ -59,7 +59,7 @@ world_get_block_from_ray(game_t *game, sfVector3f *origin, sfVector3f *dir)
     tDelta.x = fabsf(1.0f / dir->x);
     tDelta.y = fabsf(1.0f / dir->y);
     tDelta.z = fabsf(1.0f / dir->z);
-    for (int i = 0; i < 128; i++) {
+    for (int i = 0; i < 10; i++) {
         block = world_get_block_at(&game->world, &voxel);
         if (block)
             return block;
