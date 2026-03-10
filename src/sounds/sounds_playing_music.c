@@ -9,11 +9,12 @@
 
 sfMusic *sounds_playing_music(void)
 {
-    sfMusic *music = sfMusic_createFromFile("assets/music.ogg");
+    sfMusic *music = sfMusic_createFromFile("assets/minecraft.ogg");
 
     if (!music)
         return NULL;
     sfMusic_setLoop(music, sfTrue);
     sfMusic_play(music);
+    sfMusic_setVolume(music, 100);
     return music;
 }
