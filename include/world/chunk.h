@@ -13,6 +13,7 @@
     #include "camera/camera.h"
     #define CHUNK_SIZE 16
     #define CHUNK_HEIGHT 256
+    #define BUFFER_LEN 8192
 
 typedef struct chunk_s {
     array_t *blocks;

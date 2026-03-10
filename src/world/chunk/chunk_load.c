@@ -28,36 +28,39 @@ create_block_at(world_t *world, chunk_t *chunk, item_t *item, vector3i_t *pos)
 static int handle_line(game_t *game, chunk_t *chunk, char *line)
 {
     vector3i_t pos = {0, 0, 0};
+    char *x = strtok(line, ",");
+    char *y = strtok(NULL, ",");
+    char *z = strtok(NULL, ",");
+    char *item_name = strtok(NULL, ",\n");
+    size_t len = item_name ? strlen(item_name) : 0;
     item_t *item = NULL;
-    char *item_name = NULL;
 
-    pos.x = atoi(strtok(line, ","));
-    pos.y = atoi(strtok(NULL, ","));
-    pos.z = atoi(strtok(NULL, ","));
-    item_name = strtok(NULL, ",\n");
-    if (!item_name)
+    if (!x || !y || !z || !item_name)
         return ERROR;
+    pos.x = atoi(x);
+    pos.y = atoi(y);
+    pos.z = atoi(z);
+    if (len > 0 && item_name[len - 1] == '\n')
+        item_name[len - 1] = '\0';
     item = registry_get_item(game->registry, item_name);
-    if (!item)
-        return ERROR;
-    return create_block_at(&game->world, chunk, item, &pos);
+    return item ? create_block_at(&game->world, chunk, item, &pos) : ERROR;
 }
 
 int chunk_load(game_t *game, chunk_t *chunk)
 {
     FILE *file = fopen(chunk->path, "r");
     char line[256];
-    char *res = NULL;
 
     if (!file)
         return ERROR;
-    res = fgets(line, sizeof(line), file);
-    while (res && strlen(line) > 0) {
+    setvbuf(file, NULL, _IOFBF, BUFFER_LEN);
+    while (fgets(line, sizeof(line), file)) {
+        if (strlen(line) <= 1)
+            continue;
         if (handle_line(game, chunk, line) == ERROR) {
             fclose(file);
             return ERROR;
         }
-        res = fgets(line, sizeof(line), file);
     }
     fclose(file);
     return SUCCESS;
