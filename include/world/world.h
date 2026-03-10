@@ -19,7 +19,7 @@ typedef struct world_s {
     array_t *chunks;
     block_t *target_block;
     block_face_t *target_face;
-    chunk_t *last_chunk;
+    chunk_t *surrounding_chunks[10];
     bool destroying;
 } world_t;
 
